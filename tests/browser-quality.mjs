@@ -104,7 +104,15 @@ try {
     ['.boundary p', '.boundaries', 'boundary body'],
     ['.hero-foot', '.hero', 'hero metadata'],
     ['.cycle-caption', '.loops', 'loop diagram caption'],
-    ['.footer-bottom', 'footer', 'footer metadata']
+    ['.footer-bottom', 'footer', 'footer metadata'],
+    ['.hero .btn-lime', '.hero .btn-lime', 'primary lime action'],
+    ['.cta .btn', '.cta .btn', 'dark action on lime CTA'],
+    ['.cycle-node.active span', '.cycle-node.active', 'active loop index'],
+    ['.cycle-node.active b', '.cycle-node.active', 'active loop name'],
+    ['.loop-tabs button.active', '.loops', 'active loop tab'],
+    ['.loop-detail .mono', '.loops', 'loop detail label'],
+    ['.evidence-status', '.evidence', 'evidence status label'],
+    ['.footer-col strong', 'footer', 'footer navigation heading']
   ]) {
     await assertContrast(page, selector, surface, 4.5, label);
   }
