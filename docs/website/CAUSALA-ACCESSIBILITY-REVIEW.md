@@ -503,3 +503,15 @@ The artifact was downloaded and inspected. Lighthouse 13.9.1 on the local static
 The current contrast export contains 33 selected text samples (4.79:1–18.08:1) and three selected non-text control-boundary samples (4.32:1–4.51:1, against a 3:1 threshold). The axe artifact reports no confirmed automated violations at 1440px and 390px, while retaining 22 desktop and 17 mobile incomplete contrast candidates. These are not confirmed failures, but they remain manual-review work and must not be counted as passed checks.
 
 The artifact and current review evidence do not close the outstanding human gates: desktop/mobile screen-reader testing, exhaustive rendered contrast review, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, and production hosting/security verification. No WCAG 2.2 AA conformance or release approval is claimed. PR #1 remains draft, open and unmerged.
+
+
+## Documentation-head workflow verification — 26 December 2026
+
+The review documents were updated after the implementation evidence checkpoint. These documentation-only commits were themselves checked by GitHub Actions:
+- Accessibility review documentation push: [51887422363](https://github.com/fortisoma/causala/actions/runs/51887422363) — passed.
+- Security review documentation push: [51887425513](https://github.com/fortisoma/causala/actions/runs/51887425513) — passed.
+- Pull-request workflow for the updated review branch: [51887428147](https://github.com/fortisoma/causala/actions/runs/51887428147) — passed.
+
+Each workflow completed the static website quality and Chromium browser quality jobs. The Chromium job includes strict lockfile installation, high-severity dependency audit, browser checks, Lighthouse and audit-artifact upload. These runs verify the repository at the documentation checkpoint; they do not constitute new manual accessibility or production-host testing.
+
+The implementation evidence described above remains tied to its explicitly identified implementation baseline and artifact. Human screen-reader, exhaustive contrast, actual 200% zoom/text resizing, real-device and broader browser checks remain open. Production TLS/headers/hosting/security, privacy/legal and accountable operational foundations remain open. No WCAG 2.2 AA conformance, production readiness, merge, deployment or release approval is claimed. PR #1 remains open, draft and unmerged.
