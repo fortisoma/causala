@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `3b779967b9d4892eccb997698347f27e3b92c54f`  
+**Latest verified engineering checkpoint:** `497201c719ad13ea9949eae03eb157e90d0983fa`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -111,6 +111,17 @@ Both CI workflows passed after these changes:
 
 This is a site-integrity improvement, not closure of the outstanding manual accessibility, performance, security or contact-route release gates.
 
+
+
+## Latest automated checkpoint — 26 December 2026
+
+The responsive suite now includes 720 CSS pixels as an explicit 200%-zoom reflow proxy for a 1440px desktop viewport. The 320px narrow viewport remains in the test matrix. All seven viewport widths passed without horizontal document overflow.
+
+Both workflows passed on commit `497201c719ad13ea9949eae03eb157e90d0983fa`:
+- Push run [51874962939](https://github.com/fortisoma/causala/actions/runs/51874962939): static checks, Chromium checks and Lighthouse passed.
+- Pull-request run [51874968802](https://github.com/fortisoma/causala/actions/runs/51874968802): static checks, Chromium checks and Lighthouse passed; artifacts uploaded.
+
+The 720px test is explicitly a viewport/reflow proxy. Actual 200% browser zoom and text-only resizing remain manual checks. No screen-reader testing has been claimed or inferred from these CI results.
 
 ## Manual assistive-technology test protocol
 
