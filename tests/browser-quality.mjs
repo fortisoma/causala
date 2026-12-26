@@ -51,11 +51,13 @@ try {
   assert.equal(forcedControlStyles.inactiveNodeBorderStyle, 'solid', 'inactive diagram controls must retain a visible forced-colours boundary');
   assert.equal(forcedControlStyles.activeTabBorderWidth, '2px', 'active loop tab must retain a distinct forced-colours boundary');
   assert.equal(forcedControlStyles.secondaryActionBorderStyle, 'solid', 'secondary action must retain a visible forced-colours boundary');
-  const forcedFocus = forcedColorsPage.locator('.menu');
-  await forcedFocus.focus();
-  const focusStyle = await forcedFocus.evaluate(el => { const style = getComputedStyle(el); return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth }; });
+  await forcedColorsPage.keyboard.press('Tab');
+  const forcedFocus = forcedColorsPage.locator('.skip-link');
+  assert.equal(await forcedFocus.evaluate(el => el === document.activeElement), true, 'the first keyboard stop must be the visible skip link');
+  const focusStyle = await forcedFocus.evaluate(el => { const style = getComputedStyle(el); return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth, outlineColor: style.outlineColor }; });
   assert.equal(focusStyle.outlineStyle, 'solid', 'keyboard focus must remain visible in forced colours');
   assert.equal(focusStyle.outlineWidth, '3px', 'keyboard focus must retain its 3px indicator in forced colours');
+  assert.notEqual(focusStyle.outlineColor, 'rgb(250, 128, 109)', 'forced-colours focus must not retain the authored coral outline');
   await forcedColorsPage.close();
 
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
