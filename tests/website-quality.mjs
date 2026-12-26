@@ -32,7 +32,8 @@ assert.ok(html.includes('alt="" width="560" height="560" fetchpriority="high"'),
 assert.ok(artwork.includes('<svg xmlns="http://www.w3.org/2000/svg"') && artwork.includes('viewBox="0 0 560 560"'), "The bespoke hero artwork must be a scalable vector.");
 assert.ok(artwork.includes('id="title"') && artwork.includes('id="desc"'), "The SVG must include an internal title and description.");
 
-assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
+assert.equal((html.match(/class="path-status"/g) || []).length, 4, "Both audience cards and detailed journeys must disclose their current maturity.");
+assert.equal((html.match(/class="path-status"/g) || []).length - (html.match(/class="path-detail-card"/g) || []).length, 2, "The original audience cards must retain their maturity disclosures.");
 assert.ok(html.includes('id="personal-pathway"') && html.includes('id="organisations-pathway"'), "Personal and organisational journeys must have distinct destinations.");
 assert.ok(html.includes('href="#personal-pathway"') && html.includes('href="#organisations-pathway"'), "Each audience card must link to its own journey.");
 assert.ok(html.includes("A reflective journey for an individual.") && html.includes("An evidence-led inquiry for a system."), "The two audience journeys must explain their distinct purpose.");
