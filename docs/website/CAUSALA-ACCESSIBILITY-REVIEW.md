@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `2ec4d75994d6ae79908e5abc46e479fc8d879293`  
+**Latest verified engineering checkpoint:** `428ec819ad7ca7cec67d619eb64e800b83cf3a84`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -76,7 +76,7 @@ These are sampled combinations, not a substitute for checking every rendered tex
 
 Lighthouse 12.8.2 now runs in both push and pull-request CI workflows against a local static-server preview. The job retains the full Lighthouse JSON report and a compact metrics summary as CI artifacts.
 
-Latest verified pull-request run: [51874504531](https://github.com/fortisoma/causala/actions/runs/51874504531).
+Latest verified pull-request run on the current checkpoint: [51876077611](https://github.com/fortisoma/causala/actions/runs/51876077611).
 
 | Lighthouse category | Result |
 |---|---:|
@@ -89,11 +89,11 @@ Lab metrics from this local preview:
 
 | Metric | Result |
 |---|---:|
-| First Contentful Paint | 118 ms |
-| Largest Contentful Paint | 118 ms |
+| First Contentful Paint | 197 ms |
+| Largest Contentful Paint | 197 ms |
 | Cumulative Layout Shift | 0.031 |
 | Total Blocking Time | 0 ms |
-| Speed Index | 122 ms |
+| Speed Index | 222 ms |
 
 The first Lighthouse pass identified a deprecated explicit `overflow: visible` declaration on the hero image. That declaration was removed, after which the Best Practices score rose from 82 to 100 and the deprecated-API audit cleared. CI now enforces minimum category scores of 90 for Performance and 95 for Accessibility, Best Practices and SEO.
 
@@ -117,9 +117,11 @@ This is a site-integrity improvement, not closure of the outstanding manual acce
 
 The responsive suite now includes 720 CSS pixels as an explicit 200%-zoom reflow proxy for a 1440px desktop viewport. The 320px narrow viewport remains in the test matrix. All seven viewport widths passed without horizontal document overflow.
 
-Both workflows passed on commit `497201c719ad13ea9949eae03eb157e90d0983fa`:
-- Push run [51874962939](https://github.com/fortisoma/causala/actions/runs/51874962939): static checks, Chromium checks and Lighthouse passed.
-- Pull-request run [51874968802](https://github.com/fortisoma/causala/actions/runs/51874968802): static checks, Chromium checks and Lighthouse passed; artifacts uploaded.
+The earlier checkpoint above was superseded by commit `428ec819ad7ca7cec67d619eb64e800b83cf3a84`:
+- Pull-request run [51876077611](https://github.com/fortisoma/causala/actions/runs/51876077611): static checks, Chromium checks and Lighthouse passed; audit artifacts uploaded.
+- Push run [51876072818](https://github.com/fortisoma/causala/actions/runs/51876072818): static checks passed; the browser job was still running when this review was updated, so no push-browser result is claimed here.
+
+The current run's retained Lighthouse summary reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP and LCP were each 197 ms, CLS 0.031, TBT 0 ms and Speed Index 222 ms in the local static-server lab. Lighthouse also flags one cache-policy resource and an estimated 27 KiB document-latency opportunity in this local setup; production CDN/cache behaviour remains unverified.
 
 The 720px test is explicitly a viewport/reflow proxy. Actual 200% browser zoom and text-only resizing remain manual checks. No screen-reader testing has been claimed or inferred from these CI results.
 
