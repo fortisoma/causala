@@ -286,3 +286,31 @@ These are local lab measurements, not field Core Web Vitals. The report retains 
 ### Remaining release gates
 
 Manual hero/navigation contrast review, desktop and mobile screen-reader testing, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser coverage, dependency/security review, production hosting verification and real contact/privacy/legal foundations remain open. No WCAG 2.2 AA conformance or release approval is claimed.
+
+
+## Non-text control-boundary contrast checkpoint — 26 December 2026
+
+Manual review of the rendered hero and interactive loop controls identified that the original translucent outlines were visually weak against their surfaces. The secondary hero action border measured approximately 2.9:1 against a sampled brighter hero-gradient background; inactive loop-node and loop-tab outlines were also below the 3:1 non-text benchmark. These boundaries help users identify the interactive controls, so they were strengthened without changing the underlying colour palette.
+
+The CSS now uses a 45% white border on:
+- the secondary hero action;
+- inactive loop diagram controls;
+- inactive loop tabs.
+
+The browser suite exports separate non-text contrast samples and enforces a 3:1 minimum. The successful push-run artifact (`17886430770`) records:
+
+| Interactive boundary | Sampled background | Measured ratio | Minimum |
+|---|---|---:|---:|
+| Secondary hero action over sampled gradient surface | `rgb(42, 30, 36)` | 4.34:1 | 3:1 |
+| Inactive loop diagram control | `rgb(36, 33, 44)` | 4.32:1 | 3:1 |
+| Inactive loop tab | `rgb(23, 21, 29)` | 4.51:1 | 3:1 |
+
+The original 27 text samples remain unchanged and continue to pass the configured 4.5:1 threshold (range 4.79:1–18.08:1). The artifact now keeps the two evidence classes separate: `samples` for text contrast and `nonTextSamples` for control boundaries.
+
+The contrast-boundary code and CSS passed both complete workflows on commit `e323591ba5e089437e752e0059a095abfee3a783`:
+- Push run [51882035709](https://github.com/fortisoma/causala/actions/runs/51882035709).
+- Pull-request run [51882037936](https://github.com/fortisoma/causala/actions/runs/51882037936).
+
+Both passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. Lighthouse category scores remained 100 across Performance, Accessibility, Best Practices and SEO. The local static-server lab metrics were FCP/LCP 122.7 ms, CLS 0.031, TBT 0 ms and Speed Index 140 ms. These are lab results, not field Core Web Vitals or production-host verification.
+
+This closes the three measured control-boundary samples only. It does not close manual review of all gradient/artwork text, the complete WCAG 2.2 AA assessment, screen-reader testing, actual 200% zoom/text resizing, broader device/browser testing, security or production release gates.
