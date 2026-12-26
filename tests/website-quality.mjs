@@ -35,6 +35,7 @@ assert.ok(artwork.includes('id="title"') && artwork.includes('id="desc"'), "The 
 assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
+assert.ok(html.includes("Five prompts for reflection · not fixed categories"), "The loop diagram must not imply the five conceptual models are a fixed sequence or classification.");
 const expectedLoopLabels = ["Approval", "Control", "Avoidance", "Agency", "Rescuer"];
 for (let index = 0; index < expectedLoopLabels.length; index += 1) {
   const label = expectedLoopLabels[index];
