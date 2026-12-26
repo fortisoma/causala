@@ -233,4 +233,56 @@ Lighthouse 12.8.2 on the local static-server preview reported Performance 100, A
 
 A content review identified that the former label "Victim Loop" risked implying personal blame or a fixed identity, particularly where the accompanying description explicitly acknowledged repeated setbacks, limited options and unfair treatment. The public-facing label is now **Constrained Agency Loop** (short diagram/tab label: **Agency**). Its revised description distinguishes genuine external constraints from the possibility that some choices or sources of support may remain; its reflection prompt asks what is outside a person's control, what may be influenced and what support could widen their options. This is a language and model-framing refinement, not a claim that the loop is a validated psychological construct.
 
-The browser suite now checks all five loop selections against their expected titles, selected-state semantics and live announcements, and verifies that each selection supplies a description, reflection prompt, possible trigger, short-term function, possible cost and small experiment. The change also protects against the former "Victim Loop" label returning unnoticed. Verification is pending the new CI runs for the content and test commits.
+The browser suite now checks all five loop selections against their expected titles, selected-state semantics and live announcements, and verifies that each selection supplies a description, reflection prompt, possible trigger, short-term function, possible cost and small experiment. The change also protects against the former "Victim Loop" label returning unnoticed. Verification completed on commit `2c4626aa6d84dc4455ac45e53374d3be28d93cdb`: both push run [51881649260](https://github.com/fortisoma/causala/actions/runs/51881649260) and pull-request run [51881655421](https://github.com/fortisoma/causala/actions/runs/51881655421) passed static website quality, Chromium browser checks, Lighthouse and audit-artifact upload. The browser suite confirmed all five titles, selected states, live announcements and supporting content. The content refinement is therefore verified as implemented and regression-tested; it does not validate the behavioural models as psychological instruments.
+
+
+## Latest verified content and accessibility automation checkpoint — 26 December 2026
+
+Commit: `2c4626aa6d84dc4455ac45e53374d3be28d93cdb`.
+
+Both complete workflows passed:
+- Push run [51881649260](https://github.com/fortisoma/causala/actions/runs/51881649260).
+- Pull-request run [51881655421](https://github.com/fortisoma/causala/actions/runs/51881655421).
+
+Each workflow passed static website quality, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. The stale static-test assertion for the former "Victim Loop" wording was corrected; the new Constrained Agency Loop wording is now covered by both static and browser regression checks.
+
+The push-run browser artifact (`causala-browser-and-lighthouse-audit`, artifact ID `17886320382`) was downloaded and inspected. It contains desktop/mobile screenshots, `contrast-samples.json`, `axe-accessibility-review.json` and the full Lighthouse report/summary.
+
+### Measured contrast samples
+
+The exported evidence contains 27 explicit foreground/background combinations. All 27 meet the configured 4.5:1 text threshold:
+- Lowest: 4.79:1 (boundary-section supporting/body text).
+- Highest: 18.08:1 (white text on the dark CTA button).
+- Primary lime action: 14.57:1.
+- Active loop index: 10.25:1.
+- Active loop name: 12.72:1.
+
+These are computed from the sampled element foreground and selected surface background. They do not constitute an exhaustive audit of all rendered text or of every composited position over gradients and artwork.
+
+### axe and manual-review boundary
+
+The axe WCAG 2.0/2.1/2.2 A/AA scans again reported zero confirmed automated violations at 1440px and 390px. The exported reports retain incomplete colour-contrast candidates in the brand/navigation and hero areas, and the mobile diagram centre-label candidate where overlapping artwork prevents axe from determining the effective background. These are not confirmed failures, but they remain open for human review. The screenshots were inspected at their captured 1440px desktop and 390px mobile dimensions; the central mobile CAUSALA label remains visually unobstructed.
+
+### Latest Lighthouse lab result
+
+Lighthouse 12.8.2, local static-server preview:
+| Category | Result |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 163.9 ms |
+| Largest Contentful Paint | 163.9 ms |
+| Cumulative Layout Shift | 0.031 |
+| Total Blocking Time | 0 ms |
+| Speed Index | 183 ms |
+
+These are local lab measurements, not field Core Web Vitals. The report retains local cache-policy and document-latency observations; production hosting/CDN behaviour remains unverified.
+
+### Remaining release gates
+
+Manual hero/navigation contrast review, desktop and mobile screen-reader testing, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser coverage, dependency/security review, production hosting verification and real contact/privacy/legal foundations remain open. No WCAG 2.2 AA conformance or release approval is claimed.
