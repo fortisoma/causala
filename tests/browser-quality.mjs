@@ -228,6 +228,9 @@ try {
     for (const selector of ['#loop-description', '#loop-prompt', '#loop-trigger', '#loop-function', '#loop-cost', '#loop-experiment']) {
       assert.ok((await page.locator(selector).textContent()).trim().length > 0, `loop ${index + 1} should provide ${selector}`);
     }
+    await page.locator('.loop-layout').screenshot({
+      path: `artifacts/causala-loop-${String(index + 1).padStart(2, '0')}-${expectedLoopLabels[index].toLowerCase()}.png`
+    });
   }
 
   await nodes.nth(0).focus();
@@ -254,6 +257,9 @@ try {
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await tabs.nth(3).click();
+  assert.equal(await page.locator('#loop-title').textContent(), 'Constrained Agency Loop');
+  await page.locator('.loop-layout').screenshot({ path: 'artifacts/causala-loop-04-agency-mobile.png' });
   const menu = page.locator('.menu');
   const nav = page.locator('.navlinks');
   await menu.click();
