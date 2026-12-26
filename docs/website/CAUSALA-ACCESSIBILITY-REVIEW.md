@@ -314,3 +314,26 @@ The contrast-boundary code and CSS passed both complete workflows on commit `e32
 Both passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. Lighthouse category scores remained 100 across Performance, Accessibility, Best Practices and SEO. The local static-server lab metrics were FCP/LCP 122.7 ms, CLS 0.031, TBT 0 ms and Speed Index 140 ms. These are lab results, not field Core Web Vitals or production-host verification.
 
 This closes the three measured control-boundary samples only. It does not close manual review of all gradient/artwork text, the complete WCAG 2.2 AA assessment, screen-reader testing, actual 200% zoom/text resizing, broader device/browser testing, security or production release gates.
+
+
+## Targeted desktop/mobile hero-gradient contrast review — 26 December 2026
+
+The desktop (1440px) and mobile (390px) screenshots from the successful Chromium run were reviewed at their native capture dimensions. For the following samples, the background colour was sampled from the rendered screenshot immediately adjacent to the text; the foreground was composited using the text's CSS colour/opacity and compared with that sampled background.
+
+| Rendered element | Viewport | Sampled background | Foreground treatment | Ratio |
+|---|---|---|---|---:|
+| Header brand caption | Desktop/mobile | `#17151d` | White at 62% | 7.47:1 |
+| Primary navigation links | Desktop | `#17151d` | White at 72% | 9.67:1 |
+| Hero headline, white text | Desktop | `#17151d` | White | 18.08:1 |
+| Hero headline, lime accent | Desktop | `#17151d` | `#d7f36a` | 14.57:1 |
+| Hero supporting copy | Desktop | `rgb(34, 26, 33)` | White at 66% | 7.99:1 |
+| Hero supporting copy | Mobile | `#17151d` | White at 66% | 8.28:1 |
+| Hero metadata | Desktop | `rgb(40, 29, 35)` | White at 55% | 5.81:1 |
+| Hero metadata | Mobile | `rgb(29, 24, 31)` | White at 55% | 6.03:1 |
+| Hero artwork label, upper | Desktop/mobile | `rgb(33, 30, 41)` / `rgb(33, 30, 40)` | White at 55% | 5.86:1 |
+| Hero artwork label, lower | Desktop/mobile | `rgb(27, 25, 34)` / `#17151d` | White at 55% | 6.04:1 / 6.15:1 |
+| Hero artwork label, left | Desktop/mobile | `#17151d` / `rgb(42, 30, 36)` | White at 55% | 6.15:1 / 5.79:1 |
+| Coral keyboard focus indicator | Desktop | `rgb(42, 30, 36)` | `#fa806d` | 6.39:1 |
+| Header lime CTA boundary | Desktop | `#17151d` | `#d7f36a` at 70% | 7.55:1 |
+
+These selected rendered samples exceed the applicable 4.5:1 text or 3:1 non-text benchmark. This targeted review closes the listed screenshot samples only. It does not establish every possible gradient position, all SVG/artwork details, every browser rendering or full WCAG 2.2 AA conformance. Remaining manual work includes complete review of artwork-adjacent text, actual browser zoom/text resizing, screen-reader testing and broader device/browser assessment.
