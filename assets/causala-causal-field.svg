@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">CAUSALA causal field</title>
+  <desc id="desc">An abstract field of connected points and intersecting paths, representing the relationship between context, response and outcome.</desc>
+  <defs>
+    <radialGradient id="core" cx="36%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#F1F7C8"/>
+      <stop offset=".42" stop-color="#D7F36A"/>
+      <stop offset="1" stop-color="#697D45"/>
+    </radialGradient>
+    <linearGradient id="pathA" x1="70" y1="95" x2="480" y2="455" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7F36A" stop-opacity=".08"/>
+      <stop offset=".52" stop-color="#D7F36A" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#B7A6DC" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="pathB" x1="465" y1="72" x2="75" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FA806D" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#B7A6DC" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#D7F36A" stop-opacity=".65"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="280" cy="280" r="222" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <circle cx="280" cy="280" r="178" stroke="#D7F36A" stroke-opacity=".28" stroke-dasharray="2 9"/>
+  <circle cx="280" cy="280" r="128" stroke="#B7A6DC" stroke-opacity=".26"/>
+  <path d="M72 165C144 74 224 100 280 280S414 486 488 376" stroke="url(#pathA)" stroke-width="1.5"/>
+  <path d="M105 443C174 365 154 232 280 280S379 100 458 92" stroke="url(#pathB)" stroke-width="1.5"/>
+  <path d="M80 280C165 280 190 160 280 160S396 280 480 280" stroke="#FFFFFF" stroke-opacity=".18" stroke-dasharray="3 8"/>
+  <path d="M280 58C280 144 392 174 392 280S280 416 280 502" stroke="#D7F36A" stroke-opacity=".22" stroke-dasharray="3 9"/>
+  <path d="M145 126L415 434M414 126L145 434" stroke="#FFFFFF" stroke-opacity=".09"/>
+  <circle cx="280" cy="280" r="57" fill="#D7F36A" fill-opacity=".09" filter="url(#glow)"/>
+  <circle cx="280" cy="280" r="39" fill="url(#core)"/>
+  <circle cx="280" cy="280" r="12" fill="#17151D" fill-opacity=".82"/>
+  <circle cx="280" cy="280" r="4" fill="#F5F2ED"/>
+  <g fill="#FA806D" stroke="#17151D" stroke-width="5">
+    <circle cx="72" cy="165" r="8"/>
+    <circle cx="458" cy="92" r="7"/>
+    <circle cx="488" cy="376" r="9"/>
+  </g>
+  <g fill="#D7F36A" stroke="#17151D" stroke-width="5">
+    <circle cx="105" cy="443" r="7"/>
+    <circle cx="415" cy="434" r="6"/>
+    <circle cx="145" cy="126" r="6"/>
+  </g>
+  <g fill="#B7A6DC" stroke="#17151D" stroke-width="5">
+    <circle cx="392" cy="280" r="7"/>
+    <circle cx="280" cy="160" r="6"/>
+    <circle cx="280" cy="502" r="6"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity=".3">
+    <path d="M72 165H28M458 92H515M488 376H532M105 443H48"/>
+  </g>
+</svg>

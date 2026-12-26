@@ -1,0 +1,12 @@
+{
+  "name": "causala-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CAUSALA website quality and browser verification",
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "axe-core": "4.14.1",
+    "lighthouse": "13.9.1",
+    "chrome-launcher": "1.2.0"
+  }
+}
