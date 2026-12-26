@@ -261,8 +261,17 @@ try {
   await tabs.nth(3).click();
   assert.equal(await page.locator('#loop-title').textContent(), 'Constrained Agency Loop');
   await page.locator('.loop-layout').screenshot({ path: 'artifacts/causala-loop-04-agency-mobile.png' });
+  for (const selector of ['.cycle-node[data-loop]', '.loop-tabs button[data-loop]']) {
+    const controls = page.locator(selector);
+    for (let index = 0; index < await controls.count(); index += 1) {
+      const bounds = await controls.nth(index).boundingBox();
+      assert.ok(bounds.width >= 24 && bounds.height >= 24, `mobile target ${selector}[${index}] must be at least 24 by 24 CSS pixels`);
+    }
+  }
   const menu = page.locator('.menu');
   const nav = page.locator('.navlinks');
+  const menuBounds = await menu.boundingBox();
+  assert.ok(menuBounds.width >= 24 && menuBounds.height >= 24, 'mobile navigation trigger must be at least 24 by 24 CSS pixels');
   await menu.click();
   assert.equal(await menu.getAttribute('aria-expanded'), 'true');
   assert.equal(await menu.getAttribute('aria-label'), 'Close navigation');
