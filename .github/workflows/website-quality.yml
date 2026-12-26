@@ -42,11 +42,13 @@ jobs:
         run: |
           mkdir -p artifacts
           node tests/browser-quality.mjs
-      - name: Upload browser screenshots
+      - name: Run Lighthouse baseline
+        run: node tests/lighthouse-quality.mjs
+      - name: Upload browser screenshots and audit reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: causala-browser-screenshots
+          name: causala-browser-and-lighthouse-audit
           path: artifacts/
           if-no-files-found: ignore
           retention-days: 7
