@@ -44,6 +44,9 @@ try {
 
   const heroImage = page.locator('.causal-field');
   await expectImageLoaded(heroImage);
+  await revealAllSections(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(750);
   await page.screenshot({ path: 'artifacts/causala-desktop.png', fullPage: true });
 
   const tabs = page.locator('.loop-tabs button[data-loop]');
@@ -102,6 +105,20 @@ try {
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
+}
+
+
+async function revealAllSections(page) {
+  const sections = page.locator('.reveal');
+  const count = await sections.count();
+  for (let index = 0; index < count; index += 1) {
+    const section = sections.nth(index);
+    await section.scrollIntoViewIfNeeded();
+    const element = await section.elementHandle();
+    await page.waitForFunction(el => el.classList.contains('visible'), element);
+  }
+  const visibleCount = await page.locator('.reveal.visible').count();
+  assert.equal(visibleCount, count, 'every reveal section should become visible during normal scrolling');
 }
 
 async function expectImageLoaded(locator) {
