@@ -10,6 +10,12 @@ assert.ok(html.includes('href="#main-content"'), "A skip-to-content link must ex
 assert.ok(html.includes('aria-controls="primary-navigation"'), "The mobile menu must identify its controlled navigation.");
 assert.ok(html.includes('id="primary-navigation"'), "The controlled navigation landmark must exist.");
 assert.ok(html.includes('aria-live="polite"'), "Loop updates must be announced politely.");
+assert.equal((html.match(/<script(?:\s[^>]*)?>/gi) || []).length, 1, "The page must have one inline interaction entry point.");
+assert.ok(html.includes('<section class="evidence" id="evidence">'), "The evidence-discipline section must exist.");
+assert.equal((html.match(/class="evidence-step"/g) || []).length, 4, "All four evidence-status stages must be present.");
+for (const status of ["Descriptive", "A perspective", "To be examined", "Requires evidence"]) {
+  assert.ok(html.includes(status), "Evidence status " + status + " must be visible.");
+}
 assert.ok(html.includes("@media(prefers-reduced-motion:reduce)"), "Motion must respect reduced-motion preferences.");
 assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
