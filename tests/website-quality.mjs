@@ -106,6 +106,11 @@ for (let index = 0; index < 5; index++) {
   assert.equal(loopControls.filter(control => control.attributes["aria-pressed"] === "true").length, 2, "Exactly the diagram control and tab for the active loop must be pressed.");
   assert.equal(cycleNodes.filter(node => node.tabIndex === 0).length, 1, "Only the active diagram control must be in the tab order.");
 }
+for (let index = 0; index < 5; index++) {
+  cycleNodes[index].dispatch("click");
+  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index], "Selecting each diagram node must update its detail.");
+  assert.equal(elementsById["loop-announcement"].textContent.startsWith(["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index] + " selected."), true, "Diagram selection must update the accessible announcement.");
+}
 cycleNodes[0].dispatch("keydown", {key: "ArrowRight"});
 assert.equal(elementsById["loop-title"].textContent, "Control Loop", "Arrow navigation must advance to the next loop.");
 assert.equal(cycleNodes[1].focused, true, "Arrow navigation must move focus with selection.");
