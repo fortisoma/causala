@@ -82,3 +82,13 @@ The security review documentation was updated after the implementation evidence 
 Each workflow completed the static website quality and Chromium browser quality jobs. The Chromium job includes strict lockfile installation, high-severity dependency audit, browser checks, Lighthouse and audit-artifact upload. These runs verify the repository at the documentation checkpoint; they do not constitute new manual accessibility or production-host testing.
 
 The implementation evidence described above remains tied to its explicitly identified implementation baseline and artifact. Production TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache, deployment permissions, rollback, external security scanning, privacy/data processing and accountable operational ownership remain unverified. This is not a penetration test, privacy assessment or production security sign-off. No merge, deployment or release approval is claimed. PR #1 remains open, draft and unmerged.
+
+## Latest branch-head verification — 26 December 2026
+
+Reviewed branch head before this record: `f35e910bc596098f624eb50385b78c8cf1193343`.
+
+Pull-request workflow [#265](https://github.com/fortisoma/causala/actions/runs/51888103460) completed successfully on that head. Both static website quality and Chromium browser quality jobs passed. The Chromium job completed strict committed-lockfile installation, `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload.
+
+This confirms the repository's current automated source and browser-test checkpoint only. It does not verify production TLS/HSTS, CSP or response headers, DNS/domain controls, CDN/cache, deployment permissions, rollback, external security scanning, dependency-alert configuration, privacy/data processing or operational ownership. It is not a penetration test, vulnerability assessment, privacy assessment or production security sign-off.
+
+PR #1 remains open, draft and unmerged. No deployment or release approval is claimed.
