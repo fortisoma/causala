@@ -170,8 +170,9 @@ try {
     nonTextSamples: nonTextContrastSamples
   }, null, 2));
 
+  await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
   await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop');
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop from a fresh focus state');
   const skipOutline = await page.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
   assert.equal(skipOutline, 'rgb(250, 128, 109)', 'keyboard-focused skip link must use a high-contrast indicator over the dark hero');
   assert.ok(contrastRatio(skipOutline, 'rgb(23, 21, 29)') >= 3, 'skip-link focus indicator must reach 3:1 against the dark hero');
