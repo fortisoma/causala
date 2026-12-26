@@ -515,3 +515,15 @@ The review documents were updated after the implementation evidence checkpoint. 
 Each workflow completed the static website quality and Chromium browser quality jobs. The Chromium job includes strict lockfile installation, high-severity dependency audit, browser checks, Lighthouse and audit-artifact upload. These runs verify the repository at the documentation checkpoint; they do not constitute new manual accessibility or production-host testing.
 
 The implementation evidence described above remains tied to its explicitly identified implementation baseline and artifact. Human screen-reader, exhaustive contrast, actual 200% zoom/text resizing, real-device and broader browser checks remain open. Production TLS/headers/hosting/security, privacy/legal and accountable operational foundations remain open. No WCAG 2.2 AA conformance, production readiness, merge, deployment or release approval is claimed. PR #1 remains open, draft and unmerged.
+
+## Latest branch-head verification — 26 December 2026
+
+Reviewed implementation and documentation head before this record: `f35e910bc596098f624eb50385b78c8cf1193343`.
+
+Pull-request workflow [#265](https://github.com/fortisoma/causala/actions/runs/51888103460) completed successfully on that head. Both the static website quality and Chromium browser quality jobs passed. The browser job completed strict committed-lockfile installation, the high-severity dependency audit, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload.
+
+The latest automated suite retains its explicit limitation: the 720 CSS-pixel viewport is a narrow-viewport reflow proxy only. It does not emulate actual 200% browser zoom or text-only resizing. Those checks remain manual gates, alongside desktop/mobile screen-reader testing, exhaustive rendered-contrast review, real-device target-spacing checks and broader browser/device testing.
+
+The previously recorded contrast samples and axe incomplete candidates remain bounded evidence from their identified artifact checkpoint; workflow #265 does not itself perform a new human contrast or assistive-technology review. Lighthouse remains a local static-server lab result, not field Core Web Vitals or production-host evidence.
+
+No WCAG 2.2 AA conformance or release approval is claimed. PR #1 remains open, draft and unmerged.
