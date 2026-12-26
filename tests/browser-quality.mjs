@@ -186,7 +186,7 @@ async function assertContrast(page, selector, surfaceSelector, minimum, label) {
 
 function contrastRatio(foreground, background) {
   const parse = value => {
-    const match = value.match(/rgba?\\(([^)]+)\\)/);
+    const match = value.match(/rgba?\(([^)]+)\)/);
     assert.ok(match, `Unsupported computed colour: ${value}`);
     return match[1].split(',').map(part => Number.parseFloat(part.trim()));
   };
