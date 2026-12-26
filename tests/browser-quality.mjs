@@ -28,6 +28,8 @@ try {
   browser = await chromium.launch({ headless: true });
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await reducedMotionPage.emulateMedia({ reducedMotion: 'reduce' });
+  await reducedMotionPage.route('https://fonts.googleapis.com/**', route => route.abort());
+  await reducedMotionPage.route('https://fonts.gstatic.com/**', route => route.abort());
   await reducedMotionPage.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   const reducedMotionStyles = await reducedMotionPage.locator('.reveal').first().evaluate(el => {
     const style = getComputedStyle(el);
@@ -54,7 +56,8 @@ try {
   assert.match(await page.title(), /CAUSALA/, 'document title should identify CAUSALA');
 
   for (const [selector, surface, label] of [
-    ['.eyebrow', 'body', 'light-section eyebrow'],
+    ['.method-head .eyebrow', 'body', 'light-section eyebrow'],
+    ['.intro-aside .eyebrow', 'body', 'intro eyebrow'],
     ['.intro-aside .mono', 'body', 'intro label'],
     ['.intro-note p', 'body', 'intro note'],
     ['.method-step .num', 'body', 'method step label'],
@@ -62,6 +65,9 @@ try {
     ['.path-card .mono', '.path-card', 'pathway label'],
     ['.path-card p', '.path-card', 'pathway body'],
     ['.path-card .tagline', '.path-card', 'pathway maturity label'],
+    ['.path-status', '.path-card', 'pathway status'],
+    ['.boundary span', '.boundaries', 'boundary marker'],
+    ['.cta-side p', '.cta', 'call-to-action supporting text'],
     ['.boundary p', '.boundaries', 'boundary body'],
     ['.hero-foot', '.hero', 'hero metadata'],
     ['.cycle-caption', '.loops', 'loop diagram caption'],
