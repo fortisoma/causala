@@ -23,3 +23,30 @@ jobs:
           node-version: 22
       - name: Validate website structure and interactions
         run: node tests/website-quality.mjs
+
+  browser-quality:
+    name: Chromium browser quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependency
+        run: npm install --no-package-lock
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real-browser checks
+        run: |
+          mkdir -p artifacts
+          node tests/browser-quality.mjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: causala-browser-screenshots
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
