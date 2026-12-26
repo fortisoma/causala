@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const artwork = readFileSync(new URL("../assets/causala-causal-field.svg", import.meta.url), "utf8");
+
 const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join("\n");
 
 assert.ok(html.includes("<main id=\"main-content\">"), "A main landmark and skip-link target must exist.");
@@ -17,6 +19,11 @@ for (const status of ["Descriptive", "A perspective", "To be examined", "Require
   assert.ok(html.includes(status), "Evidence status " + status + " must be visible.");
 }
 assert.ok(html.includes("@media(prefers-reduced-motion:reduce)"), "Motion must respect reduced-motion preferences.");
+assert.ok(html.includes('src="assets/causala-causal-field.svg"'), "The hero must use the bespoke CAUSALA artwork asset.");
+assert.ok(html.includes('alt="" width="560" height="560" fetchpriority="high"'), "Decorative hero artwork must reserve layout space and load at high priority.");
+assert.ok(artwork.includes('<svg xmlns="http://www.w3.org/2000/svg"') && artwork.includes('viewBox="0 0 560 560"'), "The bespoke hero artwork must be a scalable vector.");
+assert.ok(artwork.includes('id="title"') && artwork.includes('id="desc"'), "The SVG must include an internal title and description.");
+
 assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
