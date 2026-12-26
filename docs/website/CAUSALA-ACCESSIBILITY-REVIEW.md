@@ -486,3 +486,20 @@ The current Lighthouse 13.9.1 local static-server summary reports Performance 10
 The current contrast export records 33 selected text samples (4.79:1–18.08:1) and three selected non-text control boundaries (4.32:1–4.51:1, against a 3:1 threshold). The axe report retains 22 desktop and 17 mobile incomplete contrast candidates where gradients, pseudo-elements, decorative content or partial occlusion prevent reliable automated determination. No confirmed automated violations are reported at 1440px or 390px. Incomplete candidates remain manual review, not passed checks or confirmed failures.
 
 **Manual gates remain open:** desktop and mobile screen-reader testing, manual rendered-contrast inspection, actual 200% browser zoom and text-only resizing, real-device target spacing, broader browser/device review, and production-host verification. The 720px automated viewport remains only a reflow proxy. No WCAG 2.2 AA conformance or release approval is claimed.
+
+
+## Superseding current-head verification — 26 December 2026
+
+This checkpoint supersedes the earlier workflow-status references above. The reviewed implementation baseline is commit `c845390e553b901e20da3c017b527b56dcd6113d`.
+
+Both complete GitHub Actions workflows passed on this exact commit:
+- Push run [51887084667](https://github.com/fortisoma/causala/actions/runs/51887084667).
+- Pull-request run [51887086458](https://github.com/fortisoma/causala/actions/runs/51887086458).
+
+The pull-request workflow passed static website quality and Chromium browser quality. Its Chromium job completed strict committed-lockfile installation, `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. The retained PR artifact is [17888132936](https://github.com/fortisoma/causala/actions/runs/51887086458).
+
+The artifact was downloaded and inspected. Lighthouse 13.9.1 on the local static-server preview reported Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP/LCP were 128.9 ms, CLS 0.0314, TBT 0 ms and Speed Index 139 ms. The report retains an estimated 30 KiB document-latency opportunity. These are local lab measurements, not field Core Web Vitals or production-host evidence.
+
+The current contrast export contains 33 selected text samples (4.79:1–18.08:1) and three selected non-text control-boundary samples (4.32:1–4.51:1, against a 3:1 threshold). The axe artifact reports no confirmed automated violations at 1440px and 390px, while retaining 22 desktop and 17 mobile incomplete contrast candidates. These are not confirmed failures, but they remain manual-review work and must not be counted as passed checks.
+
+The artifact and current review evidence do not close the outstanding human gates: desktop/mobile screen-reader testing, exhaustive rendered contrast review, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, and production hosting/security verification. No WCAG 2.2 AA conformance or release approval is claimed. PR #1 remains draft, open and unmerged.
