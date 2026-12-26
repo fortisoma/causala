@@ -446,3 +446,24 @@ The latest test correction isolates the skip-link keyboard test on a fresh page,
 The branch also now contains `CAUSALA-CONVERSION-AND-TRUST-FOUNDATIONS.md`, which records the current absence of a live product, enquiry endpoint, booking/waitlist, analytics or data-collection flow, and defines the evidence and accountable operational decisions required before any are introduced. This is a design checkpoint, not approval to collect data or launch a service.
 
 **Open gates remain unchanged:** manual screen-reader testing, full manual contrast review, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, dependency/security review, production-host verification and accurate legal/privacy/contact foundations. No WCAG 2.2 AA conformance, production security sign-off, merge, deployment or release approval is claimed.
+
+
+## Superseding current-head verification and artifact review — 26 December 2026
+
+This section supersedes earlier statements above about the latest branch head, Lighthouse version and dependency-audit status.
+
+Latest branch head: `1e0fde98c5f854dddc3c483697c0630004c1551f`. Both complete workflows passed on this exact commit:
+- Push: [51886288181](https://github.com/fortisoma/causala/actions/runs/51886288181).
+- Pull request: [51886292534](https://github.com/fortisoma/causala/actions/runs/51886292534).
+
+Both workflows passed static website quality, strict `npm ci --ignore-scripts --no-audit --no-fund`, `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. The PR artifact ID is `17886918984`.
+
+The current artifact was inspected directly. Its Lighthouse 13.9.1 local static-server baseline reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP 1.15 s, LCP 1.15 s, CLS 0.031, TBT 0 ms and Speed Index 1.16 s. The report identifies an estimated 30 KiB document-latency opportunity. These are lab results; production cache/CDN behaviour and field Core Web Vitals remain unverified.
+
+The current contrast export contains 33 selected text samples (4.79:1–18.08:1) and three selected non-text control-boundary samples (4.32:1–4.51:1, against a 3:1 minimum). These samples are bounded evidence, not an exhaustive review of all text, gradients, artwork or interaction states.
+
+The axe review record reports no confirmed automated violations at 1440px and 390px. It retains 22 desktop and 17 mobile incomplete colour-contrast candidates where gradients, pseudo-elements, decorative content or partial occlusion prevent automated determination. These candidates remain manual-review work; they are neither confirmed failures nor passed checks.
+
+The committed lockfile is v3 with 78 package entries and matches the direct dependencies in `package.json`: axe-core 4.14.1, chrome-launcher 1.2.0, Lighthouse 13.9.1 and Playwright 1.56.1. CI now uses the committed lockfile without regeneration and runs the high-severity npm audit separately after strict installation.
+
+**Outstanding manual work is unchanged:** desktop and mobile screen-reader testing, manual rendered-contrast review of the incomplete candidates, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, production hosting/security verification and privacy/legal/contact foundations. No WCAG 2.2 AA conformance, production readiness or release approval is claimed.
