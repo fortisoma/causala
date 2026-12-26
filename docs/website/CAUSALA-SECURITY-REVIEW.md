@@ -24,7 +24,7 @@ These controls depend on the selected hosting platform/CDN and cannot be verifie
 1. **Content Security Policy:** configure a response-header CSP. The current inline script/style and Google Fonts require a considered policy. Prefer moving inline code/styles to versioned same-origin assets and self-hosting fonts where feasible; otherwise use CSP hashes/nonces for inline code rather than broad `unsafe-inline`. Restrict `default-src`, `script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, `base-uri`, `form-action` and `frame-ancestors` to actual requirements.
 2. **Transport and browser headers:** enable HTTPS and HSTS after HTTPS is confirmed across all intended hostnames; set `X-Content-Type-Options: nosniff`, a restrictive `Referrer-Policy`, and a least-privilege `Permissions-Policy`.
 3. **Framing and embedding:** use CSP `frame-ancestors` to prevent unapproved embedding. Do not rely on a meta tag for controls that require HTTP response headers.
-4. **Dependencies:** pin and review Node dependencies, retain the lockfile, enable automated dependency/security alerts, and periodically review transitive dependencies. CI currently installs without a lockfile; this is a reproducibility and supply-chain-hardening item to resolve before release.
+4. **Dependencies:** Node dependencies are now pinned in `package.json` and resolved in the committed npm lockfile (lockfile v3, 205 package entries). CI uses `npm ci --ignore-scripts --no-audit --no-fund`, and the pull-request workflow has passed the strict lockfile-based installation step. This establishes reproducible installation for the current Node test toolchain; it does not replace vulnerability auditing, dependency alerting, periodic transitive-dependency review or production dependency governance. Automated npm audit is explicitly disabled in this CI install and remains a separate verification item.
 5. **Third-party fonts:** assess privacy, availability and supply-chain implications of Google Fonts. Consider self-hosting the required font files and limiting preconnects.
 6. **Operational controls:** configure domain/DNS protection, TLS renewal, CDN/cache policy, origin access restrictions, deployment permissions, rollback and security contact ownership.
 7. **Future contact or data collection:** do not add a form until a real endpoint, data minimisation, retention, abuse/rate limiting, spam controls, secure transport, privacy notice and operational ownership have been reviewed.
@@ -33,7 +33,7 @@ These controls depend on the selected hosting platform/CDN and cannot be verifie
 
 - Inspect actual production response headers and TLS configuration.
 - Run an external passive security/header scan against the deployed preview once a host exists.
-- Review dependency audit output and establish a committed lockfile/reproducible install.
+- Review dependency audit output, enable/confirm automated dependency-security alerts and periodically reassess the committed lockfile.
 - Verify hosting, DNS, deployment permissions and rollback controls.
 - Re-review the threat model when analytics, contact forms, accounts, APIs or other data collection are introduced.
 
