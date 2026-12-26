@@ -56,6 +56,23 @@ try {
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200, 'homepage should load successfully');
   assert.match(await page.title(), /CAUSALA/, 'document title should identify CAUSALA');
+  const internalLinks = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => ({
+    href: link.getAttribute('href'),
+    label: (link.innerText || link.getAttribute('aria-label') || '').trim()
+  })));
+  const missingAnchors = await page.evaluate(links => links.filter(link =>
+    link.href.length > 1 && !document.getElementById(decodeURIComponent(link.href.slice(1)))
+  ), internalLinks);
+  assert.deepEqual(missingAnchors, [], `internal links must resolve to existing page sections: ${JSON.stringify(missingAnchors)}`);
+  const localAssets = await page.locator('img[src], link[rel~="icon"][href]').evaluateAll(elements =>
+    elements.map(element => element.getAttribute('src') || element.getAttribute('href'))
+      .filter(path => path && !/^(https?:|data:|#)/i.test(path))
+  );
+  for (const asset of localAssets) {
+    const assetResponse = await page.request.get(new URL(asset, page.url()).toString());
+    assert.equal(assetResponse.status(), 200, `local asset must load successfully: ${asset}`);
+  }
+  assert.equal(await page.locator('footer').getByRole('link', { name: 'Next step' }).count(), 1, 'footer navigation must not imply a live enquiries channel before one exists');
   assert.equal(await page.getByRole('banner').count(), 1, 'the page must expose one banner landmark');
   assert.equal(await page.getByRole('main').count(), 1, 'the page must expose one main landmark');
   assert.equal(await page.getByRole('contentinfo').count(), 1, 'the page must expose one contentinfo landmark');
