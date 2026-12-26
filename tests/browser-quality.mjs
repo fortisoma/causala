@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
@@ -25,6 +25,7 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
 let browser;
 const failures = [];
+const axeManualReview = [];
 try {
   browser = await chromium.launch({ headless: true });
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -55,6 +56,14 @@ try {
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200, 'homepage should load successfully');
   assert.match(await page.title(), /CAUSALA/, 'document title should identify CAUSALA');
+  assert.equal(await page.getByRole('banner').count(), 1, 'the page must expose one banner landmark');
+  assert.equal(await page.getByRole('main').count(), 1, 'the page must expose one main landmark');
+  assert.equal(await page.getByRole('contentinfo').count(), 1, 'the page must expose one contentinfo landmark');
+  assert.equal(await page.getByRole('navigation', { name: 'Main navigation' }).count(), 1, 'the primary navigation must have an accessible name');
+  assert.equal(await page.getByRole('group', { name: 'Select one of five behavioural loops' }).count(), 1, 'the loop diagram must be exposed as a named group');
+  assert.equal(await page.getByRole('group', { name: 'Choose a behavioural loop' }).count(), 1, 'the loop toggles must be exposed as a named group');
+  assert.equal(await page.getByRole('status').count(), 1, 'loop updates must expose a status announcement');
+  assert.equal(await page.getByRole('link', { name: /CAUSALA.*HUMAN BEHAVIOUR.*CAUSAL INTELLIGENCE/i }).count(), 2, 'header and footer brand links must expose their visible text');
 
   for (const [selector, surface, label] of [
     ['.method-head .eyebrow', 'body', 'light-section eyebrow'],
@@ -112,16 +121,26 @@ try {
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
         }
       });
-      return result.violations.map(violation => ({
-        id: violation.id,
-        impact: violation.impact,
-        help: violation.help,
-        targets: violation.nodes.map(node => node.target)
-      }));
+      return {
+        violations: result.violations.map(violation => ({
+          id: violation.id,
+          impact: violation.impact,
+          help: violation.help,
+          targets: violation.nodes.map(node => node.target)
+        })),
+        incomplete: result.incomplete.map(item => ({
+          id: item.id,
+          impact: item.impact,
+          help: item.help,
+          targets: item.nodes.map(node => ({ target: node.target, summary: node.failureSummary }))
+        }))
+      };
     });
-    assert.deepEqual(axeViolations, [], `axe WCAG 2.2 A/AA violations at ${width}px: ${JSON.stringify(axeViolations)}`);
+    assert.deepEqual(axeViolations.violations, [], `axe WCAG 2.2 A/AA violations at ${width}px: ${JSON.stringify(axeViolations.violations)}`);
+    axeManualReview.push({ viewport: width, incomplete: axeViolations.incomplete });
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await writeFile('artifacts/axe-accessibility-review.json', JSON.stringify({ viewports: [1440, 390], manualReview: axeManualReview }, null, 2));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(750);
   await page.screenshot({ path: 'artifacts/causala-desktop.png', fullPage: true });
