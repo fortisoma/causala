@@ -39,4 +39,89 @@ for (const anchor of anchors) assert.ok(ids.includes(anchor), "Internal link tar
 assert.equal((script.match(/trigger:/g) || []).length, 5, "All five behavioural loop models must define structured insight.");
 new vm.Script(script, { filename: "inline-website.js" });
 
+function makeClassList(initial = []) {
+  const values = new Set(initial);
+  return {
+    add(value) { values.add(value); },
+    remove(value) { values.delete(value); },
+    toggle(value, force) {
+      const shouldAdd = force === undefined ? !values.has(value) : Boolean(force);
+      if (shouldAdd) values.add(value); else values.delete(value);
+      return shouldAdd;
+    },
+    contains(value) { return values.has(value); }
+  };
+}
+function makeElement({tagName = "DIV", classes = [], dataset = {}} = {}) {
+  return {
+    tagName, dataset, classList: makeClassList(classes), attributes: {}, listeners: {},
+    textContent: "", tabIndex: 0,
+    addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    focus() { this.focused = true; },
+    dispatch(type, event = {}) { for (const callback of this.listeners[type] || []) callback({preventDefault() { this.defaultPrevented = true; }, ...event}); }
+  };
+}
+const loopControls = Array.from({length: 10}, (_, index) =>
+  makeElement({tagName: "BUTTON", classes: [index < 5 ? "cycle-node" : "loop-tab"], dataset: {loop: String(index % 5)}})
+);
+const cycleNodes = loopControls.slice(0, 5);
+const ids = ["loop-announcement", "loop-kicker", "loop-title", "loop-description", "loop-prompt", "loop-trigger", "loop-function", "loop-cost", "loop-experiment", "year"];
+const elementsById = Object.fromEntries(ids.map(id => [id, makeElement()]));
+const menuButton = makeElement({tagName: "BUTTON", classes: ["menu"]});
+const nav = makeElement({classes: ["navlinks"]});
+const navLinks = [makeElement({tagName: "A"}), makeElement({tagName: "A"})];
+nav.querySelectorAll = selector => selector === "a" ? navLinks : [];
+const documentListeners = {};
+const document = {
+  documentElement: makeElement(),
+  getElementById(id) { assert.ok(elementsById[id], "Unexpected requested element #" + id); return elementsById[id]; },
+  querySelectorAll(selector) {
+    if (selector === "[data-loop]") return loopControls;
+    if (selector === ".cycle-node") return cycleNodes;
+    if (selector === ".reveal") return [];
+    throw new Error("Unexpected selector: " + selector);
+  },
+  querySelector(selector) {
+    const match = selector.match(/^\\.cycle-node\\[data-loop="([0-4])"\\]$/);
+    if (match) return cycleNodes[Number(match[1])];
+    if (selector === ".menu") return menuButton;
+    if (selector === ".navlinks") return nav;
+    throw new Error("Unexpected selector: " + selector);
+  },
+  addEventListener(type, callback) { (documentListeners[type] ||= []).push(callback); }
+};
+const browserContext = {document, window: {}, Date, console};
+vm.runInNewContext(script, browserContext, {filename: "inline-website-interactions.js"});
+
+assert.equal(elementsById["loop-title"].textContent, "Approval Loop", "The initial loop must render.");
+assert.equal(elementsById["loop-announcement"].textContent.startsWith("Approval Loop selected."), true, "The initial loop must be announced.");
+for (let index = 0; index < 5; index++) {
+  loopControls[5 + index].dispatch("click");
+  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index], "Selecting each loop tab must update its detail.");
+  assert.equal(elementsById["loop-trigger"].textContent.length > 0, true, "Each loop must expose its possible trigger.");
+  assert.equal(elementsById["loop-function"].textContent.length > 0, true, "Each loop must expose its short-term function.");
+  assert.equal(elementsById["loop-cost"].textContent.length > 0, true, "Each loop must expose its possible cost.");
+  assert.equal(elementsById["loop-experiment"].textContent.length > 0, true, "Each loop must expose its reflective experiment.");
+  assert.equal(loopControls.filter(control => control.attributes["aria-pressed"] === "true").length, 2, "Exactly the diagram control and tab for the active loop must be pressed.");
+  assert.equal(cycleNodes.filter(node => node.tabIndex === 0).length, 1, "Only the active diagram control must be in the tab order.");
+}
+cycleNodes[0].dispatch("keydown", {key: "ArrowRight"});
+assert.equal(elementsById["loop-title"].textContent, "Control Loop", "Arrow navigation must advance to the next loop.");
+assert.equal(cycleNodes[1].focused, true, "Arrow navigation must move focus with selection.");
+cycleNodes[1].dispatch("keydown", {key: "Home"});
+assert.equal(elementsById["loop-title"].textContent, "Approval Loop", "Home must select the first loop.");
+cycleNodes[0].dispatch("keydown", {key: "End"});
+assert.equal(elementsById["loop-title"].textContent, "Rescuer Loop", "End must select the final loop.");
+menuButton.dispatch("click");
+assert.equal(nav.classList.contains("open"), true, "The mobile menu must open.");
+assert.equal(menuButton.attributes["aria-expanded"], "true", "The mobile menu must expose its expanded state.");
+documentListeners.keydown[0]({key: "Escape"});
+assert.equal(nav.classList.contains("open"), false, "Escape must close the mobile menu.");
+assert.equal(menuButton.focused, true, "Closing the mobile menu with Escape must restore focus to its trigger.");
+menuButton.dispatch("click");
+navLinks[0].dispatch("click");
+assert.equal(nav.classList.contains("open"), false, "Following a mobile navigation link must close the menu.");
+
+
 console.log("CAUSALA website quality checks passed.");
