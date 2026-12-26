@@ -119,7 +119,7 @@ The responsive suite now includes 720 CSS pixels as an explicit 200%-zoom reflow
 
 The earlier checkpoint above was superseded by commit `428ec819ad7ca7cec67d619eb64e800b83cf3a84`:
 - Pull-request run [51876077611](https://github.com/fortisoma/causala/actions/runs/51876077611): static checks, Chromium checks and Lighthouse passed; audit artifacts uploaded.
-- Push run [51876072818](https://github.com/fortisoma/causala/actions/runs/51876072818): static checks passed; the browser job was still running when this review was updated, so no push-browser result is claimed here.
+- Push run [51876072818](https://github.com/fortisoma/causala/actions/runs/51876072818): static checks, Chromium checks and Lighthouse passed.
 
 The current run's retained Lighthouse summary reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP and LCP were each 197 ms, CLS 0.031, TBT 0 ms and Speed Index 222 ms in the local static-server lab. Lighthouse also flags one cache-policy resource and an estimated 27 KiB document-latency opportunity in this local setup; production CDN/cache behaviour remains unverified.
 
