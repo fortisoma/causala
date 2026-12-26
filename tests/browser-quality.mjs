@@ -170,8 +170,11 @@ try {
     nonTextSamples: nonTextContrastSamples
   }, null, 2));
 
-  await page.locator('.skip-link').focus();
-  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be programmatically focusable for focus-indicator review');
+  // Start from a fresh document and use real keyboard input so :focus-visible is active.
+  // ElementHandle.focus() is programmatic focus and does not guarantee the keyboard focus indicator.
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop and receive keyboard focus');
   const skipOutline = await page.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
   assert.equal(skipOutline, 'rgb(250, 128, 109)', 'keyboard-focused skip link must use a high-contrast indicator over the dark hero');
   assert.ok(contrastRatio(skipOutline, 'rgb(23, 21, 29)') >= 3, 'skip-link focus indicator must reach 3:1 against the dark hero');
