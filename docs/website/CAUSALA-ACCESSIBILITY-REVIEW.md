@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `0b6df00b9bb3cc0722531e67713277fb3b117ad8`  
+**Latest verified engineering checkpoint:** `3b779967b9d4892eccb997698347f27e3b92c54f`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -14,7 +14,7 @@ Automated checks include:
 - Playwright with Chromium.
 - axe-core 4.14.1 using the WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA rule tags.
 - axe scans at 1440px desktop and 390px mobile widths.
-- Responsive overflow checks at 1024px, 768px, 390px, 360px and 320px.
+- Responsive overflow checks at 1440px, 1024px, 768px, 720px, 390px, 360px and 320px. The 720 CSS-pixel viewport is a reflow proxy for a 1440px desktop at 200% browser zoom; it is not a substitute for testing browser zoom on an actual browser.
 - Keyboard-first focus checks, including skip-link order and visible focus indicators.
 - Reduced-motion computed-style checks.
 - Landmark and accessible-group checks.
@@ -110,6 +110,53 @@ Both CI workflows passed after these changes:
 - Pull-request run [51873647822](https://github.com/fortisoma/causala/actions/runs/51873647822): static and Chromium jobs successful.
 
 This is a site-integrity improvement, not closure of the outstanding manual accessibility, performance, security or contact-route release gates.
+
+
+## Manual assistive-technology test protocol
+
+**Execution status: not yet performed.** The following protocol is prepared for a human tester; automated axe and Lighthouse scores do not constitute screen-reader testing.
+
+### NVDA with Chrome or Firefox (Windows)
+
+1. Start NVDA, load the page from the top, and use screen-reader browse mode.
+2. Confirm the document title and English language are announced.
+3. Use landmark navigation to find banner, the named main navigation, main content and contentinfo.
+4. Use heading navigation. Confirm headings are meaningful, sequentially understandable and not skipped solely for visual styling.
+5. Navigate links and buttons by their screen-reader lists. Confirm the brand link names, skip link, menu button state and each loop control have useful names.
+6. Activate the skip link and confirm focus/content moves to the main region.
+7. Open and close the mobile navigation at a narrow viewport. Confirm expanded/collapsed state is announced and Escape returns focus to the menu button.
+8. Operate the five behavioural-loop controls with keyboard only. Confirm selected state and the live status announcement communicate the selected loop without repetitive or confusing speech.
+9. Check that decorative SVG/artwork is not announced as meaningful content, and that meaningful content is not hidden.
+10. Record browser, NVDA version, operating system, date, each result and any unexpected speech/focus behaviour.
+
+### VoiceOver with Safari (macOS and iOS)
+
+1. Repeat the title, language, landmark, heading and link/button checks using VoiceOver navigation.
+2. On iOS, test the menu and five loop controls with touch exploration and swipe navigation.
+3. Confirm touch targets can be activated without accidentally triggering adjacent loop controls.
+4. Confirm focus order follows the visual and reading order and that dynamic loop changes are announced once, clearly.
+5. Record device model, OS/Safari/VoiceOver versions, date and findings.
+
+### 200% text resizing and browser zoom
+
+- At 200% browser zoom, verify no text is clipped, obscured or lost; controls remain available; navigation remains usable; and there is no two-dimensional scrolling for ordinary page content.
+- Separately increase text size to 200% without relying on browser zoom where the platform supports text-only resizing. Check paragraphs, labels, navigation, buttons and status messages.
+- The 720 CSS-pixel Playwright viewport is only an automated reflow proxy. It cannot verify native browser zoom, text-only resizing, operating-system text scaling or assistive-technology magnification.
+
+Use this record for each manual pass:
+
+| Field | Record |
+|---|---|
+| Tester and date | Pending |
+| OS/device | Pending |
+| Browser and version | Pending |
+| Screen reader and version | Pending |
+| Keyboard/touch-only pass | Pending |
+| Landmarks, headings and names | Pending |
+| Loop state and announcements | Pending |
+| Zoom/text resize/reflow | Pending |
+| Defects and evidence | Pending |
+| Outcome | Not yet tested |
 
 ## Outstanding manual work
 
