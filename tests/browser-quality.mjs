@@ -29,6 +29,7 @@ await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
 let browser;
 const failures = [];
 const axeManualReview = [];
+const contrastSamples = [];
 try {
   browser = await chromium.launch({ headless: true });
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -116,6 +117,7 @@ try {
   ]) {
     await assertContrast(page, selector, surface, 4.5, label);
   }
+  await writeFile('artifacts/contrast-samples.json', JSON.stringify({ minimumRatio: 4.5, samples: contrastSamples }, null, 2));
 
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop');
@@ -270,11 +272,21 @@ async function expectImageLoaded(locator) {
 
 
 async function assertContrast(page, selector, surfaceSelector, minimum, label) {
-  const colors = await page.evaluate(({ selector, surfaceSelector }) => ({
-    foreground: getComputedStyle(document.querySelector(selector)).color,
-    background: getComputedStyle(document.querySelector(surfaceSelector)).backgroundColor
-  }), { selector, surfaceSelector });
+  const colors = await page.evaluate(({ selector, surfaceSelector }) => {
+    const foregroundElement = document.querySelector(selector);
+    const backgroundElement = document.querySelector(surfaceSelector);
+    assertElement(foregroundElement, selector);
+    assertElement(backgroundElement, surfaceSelector);
+    return {
+      foreground: getComputedStyle(foregroundElement).color,
+      background: getComputedStyle(backgroundElement).backgroundColor
+    };
+    function assertElement(element, name) {
+      if (!element) throw new Error(`Contrast audit target not found: ${name}`);
+    }
+  }, { selector, surfaceSelector });
   const ratio = contrastRatio(colors.foreground, colors.background);
+  contrastSamples.push({ label, selector, surfaceSelector, foreground: colors.foreground, background: colors.background, ratio: Number(ratio.toFixed(2)), minimum });
   assert.ok(ratio >= minimum, `${label} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1 (${colors.foreground} on ${colors.background})`);
 }
 
