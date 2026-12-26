@@ -30,6 +30,7 @@ let browser;
 const failures = [];
 const axeManualReview = [];
 const contrastSamples = [];
+const nonTextContrastSamples = [];
 try {
   browser = await chromium.launch({ headless: true });
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -117,7 +118,15 @@ try {
   ]) {
     await assertContrast(page, selector, surface, 4.5, label);
   }
-  await writeFile('artifacts/contrast-samples.json', JSON.stringify({ minimumRatio: 4.5, samples: contrastSamples }, null, 2));
+  await assertBorderContrast(page, '.btn-line', 'rgb(42, 30, 36)', 3, 'secondary hero action boundary over sampled gradient surface');
+  await assertBorderContrast(page, '.cycle-node:not(.active)', 'rgb(36, 33, 44)', 3, 'inactive loop diagram control boundary');
+  await assertBorderContrast(page, '.loop-tabs button:not(.active)', 'rgb(23, 21, 29)', 3, 'inactive loop tab boundary');
+  await writeFile('artifacts/contrast-samples.json', JSON.stringify({
+    minimumTextRatio: 4.5,
+    samples: contrastSamples,
+    minimumNonTextRatio: 3,
+    nonTextSamples: nonTextContrastSamples
+  }, null, 2));
 
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop');
@@ -290,6 +299,13 @@ async function expectImageLoaded(locator) {
   assert.ok(dimensions.width > 0 && dimensions.height > 0, 'hero causal-field SVG should load');
 }
 
+
+async function assertBorderContrast(page, selector, background, minimum, label) {
+  const foreground = await page.locator(selector).first().evaluate(el => getComputedStyle(el).borderTopColor);
+  const ratio = contrastRatio(foreground, background);
+  nonTextContrastSamples.push({ label, selector, foreground, background, ratio: Number(ratio.toFixed(2)), minimum });
+  assert.ok(ratio >= minimum, `${label} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1 (${foreground} over ${background})`);
+}
 
 async function assertContrast(page, selector, surfaceSelector, minimum, label) {
   const colors = await page.evaluate(({ selector, surfaceSelector }) => {
