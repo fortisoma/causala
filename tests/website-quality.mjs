@@ -83,7 +83,7 @@ const document = {
     throw new Error("Unexpected selector: " + selector);
   },
   querySelector(selector) {
-    const match = selector.match(/^\\.cycle-node\\[data-loop="([0-4])"\\]$/);
+    const match = selector.match(/^\.cycle-node\[data-loop="([0-4])"\]$/);
     if (match) return cycleNodes[Number(match[1])];
     if (selector === ".menu") return menuButton;
     if (selector === ".navlinks") return nav;
