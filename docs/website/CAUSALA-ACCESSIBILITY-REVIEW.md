@@ -369,3 +369,27 @@ The corrected change passed both full workflows on commit `d8d0f2e1861347c0859d6
 - Pull-request run [51883198619](https://github.com/fortisoma/causala/actions/runs/51883198619).
 
 Both passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. The 24 × 24 check is an automated minimum-size assertion; it does not replace a full WCAG 2.2 target-spacing assessment on real devices or touch assistive-technology testing.
+
+
+## Forced-colours mode automation checkpoint — 26 December 2026
+
+The page now includes a dedicated `@media (forced-colors: active)` treatment for keyboard focus, skip navigation, buttons and the interactive loop controls. It uses system colours such as `Canvas`, `CanvasText`, `ButtonFace`, `ButtonText`, `Highlight` and `HighlightText`, rather than relying on the authored plum/lime palette to remain visible when a user has requested a high-contrast colour scheme.
+
+The Chromium browser suite emulates forced-colours mode and verifies that:
+- the browser reports forced-colours mode as active;
+- the selected and unselected loop controls retain visible system-colour boundaries;
+- the selected tab remains distinguishable;
+- the secondary hero action retains a visible boundary; and
+- keyboard Tab navigation reaches the skip link, whose focus outline uses the system `Highlight` colour.
+
+Both complete workflows passed on commit `a79992c095b60f8934b9f2832dda3117a434cfc3`:
+- Push run [51883458464](https://github.com/fortisoma/causala/actions/runs/51883458464).
+- Pull-request run [51883461035](https://github.com/fortisoma/causala/actions/runs/51883461035).
+
+Both passed static website quality, Chromium real-browser checks (including the forced-colours emulation assertions), Lighthouse and audit-artifact upload. The latest pull-request artifact is `causala-browser-and-lighthouse-audit` (artifact ID `17886327639`).
+
+The artifact reports zero confirmed automated axe violations at the 1440px and 390px scan widths. Its 27 exported text contrast samples all meet 4.5:1 (4.79:1–18.08:1). Its three exported non-text boundary samples all meet 3:1 (4.32:1–4.51:1). These samples are deliberately bounded evidence, not an exhaustive review of all rendered states or surfaces.
+
+Lighthouse 12.8.2 on the local static-server preview reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP/LCP were 170.4 ms, CLS 0.031, TBT 0 ms and Speed Index 190 ms. The report continues to flag a local cache-policy resource and a document-latency opportunity; production hosting/CDN behaviour and field Core Web Vitals remain unverified.
+
+**Validation boundary:** Playwright forced-colours emulation verifies the authored CSS and browser behaviour under emulation. It is not a substitute for testing Windows High Contrast on a real Windows device, nor does it establish compatibility with every assistive technology. Actual 200% browser zoom/text-only resizing, desktop/mobile screen-reader testing, broader browser/device review, full manual contrast review, security and production verification remain open. WCAG 2.2 AA conformance is not claimed.
