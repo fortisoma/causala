@@ -114,6 +114,18 @@ try {
   await page.addScriptTag({ content: axe.source });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+    if (width === 390) {
+      await page.locator('.cycle-panel').scrollIntoViewIfNeeded();
+      const center = await page.locator('.cycle-center strong').boundingBox();
+      for (const node of await page.locator('.cycle-node').all()) {
+        const bounds = await node.boundingBox();
+        const overlaps = center.x < bounds.x + bounds.width &&
+          center.x + center.width > bounds.x &&
+          center.y < bounds.y + bounds.height &&
+          center.y + center.height > bounds.y;
+        assert.equal(overlaps, false, 'mobile loop controls must not obscure the central CAUSALA label');
+      }
+    }
     const axeViolations = await page.evaluate(async () => {
       const result = await axe.run(document, {
         runOnly: {
