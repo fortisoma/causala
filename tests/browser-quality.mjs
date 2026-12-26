@@ -170,14 +170,18 @@ try {
     nonTextSamples: nonTextContrastSamples
   }, null, 2));
 
-  // Start from a fresh document and use real keyboard input so :focus-visible is active.
-  // ElementHandle.focus() is programmatic focus and does not guarantee the keyboard focus indicator.
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop and receive keyboard focus');
-  const skipOutline = await page.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
+  // Use an isolated page: the journey checks above changed the URL fragment and focus context.
+  // A new page guarantees a clean keyboard sequence without relying on blur(), scroll position or history restoration.
+  const keyboardPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await keyboardPage.route('https://fonts.googleapis.com/**', route => route.abort());
+  await keyboardPage.route('https://fonts.gstatic.com/**', route => route.abort());
+  await keyboardPage.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  await keyboardPage.keyboard.press('Tab');
+  assert.equal(await keyboardPage.evaluate(() => document.activeElement.classList.contains('skip-link')), true, 'the skip link must be the first keyboard stop and receive keyboard focus');
+  const skipOutline = await keyboardPage.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
   assert.equal(skipOutline, 'rgb(250, 128, 109)', 'keyboard-focused skip link must use a high-contrast indicator over the dark hero');
   assert.ok(contrastRatio(skipOutline, 'rgb(23, 21, 29)') >= 3, 'skip-link focus indicator must reach 3:1 against the dark hero');
+  await keyboardPage.close();
 
   let ctaReached = false;
   for (let index = 0; index < 40; index++) {
