@@ -467,3 +467,22 @@ The axe review record reports no confirmed automated violations at 1440px and 39
 The committed lockfile is v3 with 78 package entries and matches the direct dependencies in `package.json`: axe-core 4.14.1, chrome-launcher 1.2.0, Lighthouse 13.9.1 and Playwright 1.56.1. CI now uses the committed lockfile without regeneration and runs the high-severity npm audit separately after strict installation.
 
 **Outstanding manual work is unchanged:** desktop and mobile screen-reader testing, manual rendered-contrast review of the incomplete candidates, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, production hosting/security verification and privacy/legal/contact foundations. No WCAG 2.2 AA conformance, production readiness or release approval is claimed.
+
+
+## Superseding current-head verification — 26 December 2026
+
+This section supersedes older toolchain, Lighthouse-version and workflow-status references above.
+
+Reviewed branch head: `71a37d72e262380a97e47aad3f4e0d363b271327`.
+
+Both complete current-head workflows passed:
+- Push run [51886781181](https://github.com/fortisoma/causala/actions/runs/51886781181).
+- Pull-request run [51886785605](https://github.com/fortisoma/causala/actions/runs/51886785605).
+
+The pull-request workflow completed both static website quality and Chromium browser quality jobs successfully. The Chromium job passed strict committed-lockfile installation, `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and artifact upload. The uploaded evidence is artifact [17888525545](https://github.com/fortisoma/causala/actions/runs/51886785605).
+
+The current Lighthouse 13.9.1 local static-server summary reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP and LCP are each 1.156 seconds, CLS is 0.031, TBT is 0 ms and Speed Index is 1.163 seconds. The local report estimates a 30 KiB document-latency opportunity. These remain lab measurements; production cache/CDN behaviour and field Core Web Vitals are not verified.
+
+The current contrast export records 33 selected text samples (4.79:1–18.08:1) and three selected non-text control boundaries (4.32:1–4.51:1, against a 3:1 threshold). The axe report retains 22 desktop and 17 mobile incomplete contrast candidates where gradients, pseudo-elements, decorative content or partial occlusion prevent reliable automated determination. No confirmed automated violations are reported at 1440px or 390px. Incomplete candidates remain manual review, not passed checks or confirmed failures.
+
+**Manual gates remain open:** desktop and mobile screen-reader testing, manual rendered-contrast inspection, actual 200% browser zoom and text-only resizing, real-device target spacing, broader browser/device review, and production-host verification. The 720px automated viewport remains only a reflow proxy. No WCAG 2.2 AA conformance or release approval is claimed.
