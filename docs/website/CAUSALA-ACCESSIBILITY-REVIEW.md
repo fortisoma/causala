@@ -337,3 +337,24 @@ The desktop (1440px) and mobile (390px) screenshots from the successful Chromium
 | Header lime CTA boundary | Desktop | `#17151d` | `#d7f36a` at 70% | 7.55:1 |
 
 These selected rendered samples exceed the applicable 4.5:1 text or 3:1 non-text benchmark. This targeted review closes the listed screenshot samples only. It does not establish every possible gradient position, all SVG/artwork details, every browser rendering or full WCAG 2.2 AA conformance. Remaining manual work includes complete review of artwork-adjacent text, actual browser zoom/text resizing, screen-reader testing and broader device/browser assessment.
+
+
+## Individual loop-state visual and language checkpoint — 26 December 2026
+
+The Playwright Chromium suite now captures each selected loop as a separate desktop artifact and the Constrained Agency state at 390px mobile width. The successful PR run [51882682975](https://github.com/fortisoma/causala/actions/runs/51882682975) uploaded artifact ID `17887025065`, containing:
+- `causala-loop-01-approval.png`
+- `causala-loop-02-control.png`
+- `causala-loop-03-avoidance.png`
+- `causala-loop-04-agency.png`
+- `causala-loop-04-agency-mobile.png`
+- `causala-loop-05-rescuer.png`
+
+The captures were visually reviewed. Each selected state exposes its own title, description, reflection prompt, possible trigger, short-term function, possible cost and small experiment. The Constrained Agency mobile capture preserves the full explanation, prompt and supporting content without horizontal clipping at the tested 390px viewport. This is a screenshot review, not a substitute for testing with screen magnification, touch assistive technology or screen readers.
+
+The diagram caption was changed from "A conceptual sequence · not a universal pathway" to **"Five prompts for reflection · not fixed categories"**. The earlier wording could imply that the five models are sequential stages or a universal taxonomy. Static and Chromium checks now assert the exact revised caption.
+
+The caption refinement passed both complete workflows on commit `046baeaf5008593ec0b1e45ff0f7b616d24384e1`:
+- Push run [51882677712](https://github.com/fortisoma/causala/actions/runs/51882677712).
+- Pull-request run [51882682975](https://github.com/fortisoma/causala/actions/runs/51882682975).
+
+Both workflows passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. The five loop models remain conceptual prompts, not validated diagnostic, predictive or causal instruments.
