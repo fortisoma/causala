@@ -1,0 +1,83 @@
+# CAUSALA Accessibility Review
+
+**Review date:** 26 December 2026  
+**Reviewed commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`  
+**Status:** In progress — automated checks pass; manual assistive-technology review remains open.
+
+## Scope
+
+This checkpoint covers the static CAUSALA page and its interactive behavioural-loop experience.
+
+Automated checks include:
+
+- Playwright with Chromium.
+- axe-core 4.14.1 using the WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA rule tags.
+- axe scans at 1440px desktop and 390px mobile widths.
+- Responsive overflow checks at 1024px, 768px, 390px, 360px and 320px.
+- Keyboard-first focus checks, including skip-link order and visible focus indicators.
+- Reduced-motion computed-style checks.
+- Landmark and accessible-group checks.
+- Mobile navigation open, Escape close, focus restoration and link-close checks.
+- Mobile behavioural-loop diagram geometry check to ensure its five controls do not overlap the central CAUSALA label.
+- Full-page desktop and mobile screenshot capture and visual inspection.
+
+## Automated result
+
+Both push and pull-request workflows passed on the reviewed commit:
+
+- Push workflow: [51873250284](https://github.com/fortisoma/causala/actions/runs/51873250284)
+- Pull-request workflow: [51873254635](https://github.com/fortisoma/causala/actions/runs/51873254635)
+
+The axe WCAG scans reported **zero automated violations** at both tested viewport sizes.
+
+The browser artifact also contains `axe-accessibility-review.json`, which preserves axe's incomplete/manual-review candidates. The remaining candidates are colour-contrast checks where axe cannot determine the effective background reliably because of the hero's gradients, pseudo-elements, decorative artwork or short decorative content. They are not confirmed failures, but they are not silently treated as passed either.
+
+The mobile centre-label overlap candidate was separately checked through element geometry and native-size screenshot inspection; the central CAUSALA label remains unobstructed by the five controls.
+
+## Contrast samples
+
+The following foreground/background combinations were checked against the applicable WCAG text or non-text threshold:
+
+| Foreground | Background | Ratio | Intended use |
+|---|---|---:|---|
+| `#6a6060` | `#f5f2ed` | 5.44:1 | Light-section eyebrow |
+| `#795248` | `#f5f2ed` | 6.04:1 | Intro and small accent labels |
+| `#625d66` | `#f5f2ed` | 5.74:1 | Supporting body copy |
+| `#625d66` | `#e4ded5` | 4.79:1 | Boundary-section body copy |
+| `#795248` | `#fffdfa` | 6.64:1 | Pathway labels |
+| `#6d6569` | `#fffdfa` | 5.57:1 | Pathway maturity labels |
+| `#fa806d` | `#17151d` | 7.21:1 | Focus indicator on dark surfaces |
+| `#26232d` | `#d7f36a` | 12.43:1 | Focus indicator on lime surface |
+| `#a06d61` | `#f5f2ed` | 3.87:1 | Large editorial heading accent |
+
+The large-heading accent is used at a size that qualifies for the 3:1 large-text threshold. Small supporting text uses the darker revised colours.
+
+White metadata text at 55% opacity measures 6.15:1 against the base dark surface. At the strongest lavender gradient stop used in the hero, the same treatment is approximately 5.16:1. The brand caption opacity was raised to 62% to increase its margin over that gradient.
+
+These are sampled combinations, not a substitute for checking every rendered text/background pair at its actual location.
+
+## Implemented remediations
+
+- Corrected reduced-motion CSS specificity so reveal content remains visible and does not translate when reduced motion is requested.
+- Increased contrast for small text on light surfaces and for metadata on dark surfaces.
+- Added high-contrast focus indicators appropriate to light and dark surfaces.
+- Corrected the header brand link's accessible name.
+- Marked decorative brand and menu symbols as hidden from assistive technology.
+- Exposed the loop toggle controls as a named group.
+- Added a CSS-drawn mobile menu icon to avoid exposing a decorative Unicode glyph as a label.
+- Preserved visible section content, original visual identity and responsive composition.
+
+## Outstanding manual work
+
+The following items remain open and must be completed before claiming WCAG 2.2 AA conformance:
+
+1. Screen-reader testing with at least one desktop combination (for example, NVDA with Chrome or Firefox) and one mobile combination (for example, VoiceOver with Safari on iOS).
+2. Manual contrast review of the hero, navigation and artwork-adjacent text where gradients and pseudo-elements prevent axe from determining the background. Record actual foreground/background samples and ratios.
+3. Review text resizing, 200% zoom, reflow and target spacing on real devices.
+4. Broader browser/device testing beyond the current Chromium suite.
+5. Lighthouse performance and Core Web Vitals assessment.
+6. Security review and verification of the contact, privacy and legal foundations.
+
+## Governance
+
+This is an engineering checkpoint, not a conformance certificate or release approval. The pull request remains draft. No merge or deployment is authorised by this report.
