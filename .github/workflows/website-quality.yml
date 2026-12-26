@@ -8,7 +8,7 @@ on:
     branches: [main, "feat/**"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   static-quality:
@@ -40,6 +40,18 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Audit installed dependency tree
         run: npm audit --audit-level=high
+      - name: Commit audited lockfile on the feature branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/premium-website-engineering-standard'
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "Committed lockfile already matches the audited dependency tree."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore(deps): commit audited npm lockfile"
+          git push
       - name: Preserve regenerated lockfile for review
         run: cp package-lock.json artifacts-package-lock.json
       - name: Install Chromium
