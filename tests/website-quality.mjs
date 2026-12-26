@@ -17,7 +17,7 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(ids.length, new Set(ids).size, "HTML IDs must be unique.");
 
 const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-for (const anchor of anchors) assert.ok(ids.includes(anchor), \`Internal link target #\${anchor} must exist.\`);
+for (const anchor of anchors) assert.ok(ids.includes(anchor), "Internal link target #" + anchor + " must exist.");
 
 assert.equal((script.match(/trigger:/g) || []).length, 5, "All five behavioural loop models must define structured insight.");
 new vm.Script(script, { filename: "inline-website.js" });
