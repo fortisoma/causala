@@ -12,6 +12,8 @@ assert.ok(html.includes('href="#main-content"'), "A skip-to-content link must ex
 assert.ok(html.includes('aria-controls="primary-navigation"'), "The mobile menu must identify its controlled navigation.");
 assert.ok(html.includes('id="primary-navigation"'), "The controlled navigation landmark must exist.");
 assert.ok(html.includes('aria-live="polite"'), "Loop updates must be announced politely.");
+assert.ok(html.includes('id="loop-announcement" role="status" aria-live="polite" aria-atomic="true"'), "Loop selection must use a concise atomic status announcement.");
+assert.ok(html.includes("loop-announcement').textContent=d.title+' selected. '+d.description"), "The live status must announce the selected loop and its description.");
 assert.equal((html.match(/<script(?:\s[^>]*)?>/gi) || []).length, 1, "The page must have one inline interaction entry point.");
 assert.ok(html.includes('<section class="evidence" id="evidence">'), "The evidence-discipline section must exist.");
 assert.equal((html.match(/class="evidence-step"/g) || []).length, 4, "All four evidence-status stages must be present.");
