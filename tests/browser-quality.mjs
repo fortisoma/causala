@@ -33,6 +33,31 @@ const contrastSamples = [];
 const nonTextContrastSamples = [];
 try {
   browser = await chromium.launch({ headless: true });
+  const forcedColorsPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await forcedColorsPage.emulateMedia({ forcedColors: 'active' });
+  await forcedColorsPage.route('https://fonts.googleapis.com/**', route => route.abort());
+  await forcedColorsPage.route('https://fonts.gstatic.com/**', route => route.abort());
+  await forcedColorsPage.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  assert.equal(await forcedColorsPage.evaluate(() => matchMedia('(forced-colors: active)').matches), true, 'forced-colours emulation must be active');
+  const forcedControlStyles = await forcedColorsPage.evaluate(() => {
+    const activeNode = getComputedStyle(document.querySelector('.cycle-node.active'));
+    const inactiveNode = getComputedStyle(document.querySelector('.cycle-node:not(.active)'));
+    const activeTab = getComputedStyle(document.querySelector('.loop-tabs button.active'));
+    const secondaryAction = getComputedStyle(document.querySelector('.btn-line'));
+    return { activeNodeBorderWidth: activeNode.borderTopWidth, activeNodeBorderStyle: activeNode.borderTopStyle, inactiveNodeBorderStyle: inactiveNode.borderTopStyle, activeTabBorderWidth: activeTab.borderTopWidth, secondaryActionBorderStyle: secondaryAction.borderTopStyle };
+  });
+  assert.equal(forcedControlStyles.activeNodeBorderWidth, '2px', 'active diagram selection must retain a distinct forced-colours boundary');
+  assert.equal(forcedControlStyles.activeNodeBorderStyle, 'solid', 'active diagram selection must retain a visible forced-colours boundary');
+  assert.equal(forcedControlStyles.inactiveNodeBorderStyle, 'solid', 'inactive diagram controls must retain a visible forced-colours boundary');
+  assert.equal(forcedControlStyles.activeTabBorderWidth, '2px', 'active loop tab must retain a distinct forced-colours boundary');
+  assert.equal(forcedControlStyles.secondaryActionBorderStyle, 'solid', 'secondary action must retain a visible forced-colours boundary');
+  const forcedFocus = forcedColorsPage.locator('.menu');
+  await forcedFocus.focus();
+  const focusStyle = await forcedFocus.evaluate(el => { const style = getComputedStyle(el); return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth }; });
+  assert.equal(focusStyle.outlineStyle, 'solid', 'keyboard focus must remain visible in forced colours');
+  assert.equal(focusStyle.outlineWidth, '3px', 'keyboard focus must retain its 3px indicator in forced colours');
+  await forcedColorsPage.close();
+
   const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await reducedMotionPage.emulateMedia({ reducedMotion: 'reduce' });
   await reducedMotionPage.route('https://fonts.googleapis.com/**', route => route.abort());
