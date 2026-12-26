@@ -227,3 +227,10 @@ The axe report contains zero confirmed automated violations at 1440px and 390px.
 Lighthouse 12.8.2 on the local static-server preview reported Performance 100, Accessibility 100, Best Practices 100 and SEO 100. Lab metrics: FCP 121.8 ms, LCP 121.8 ms, CLS 0.021, TBT 0 ms and Speed Index 146 ms. The report still identifies a local cache-policy opportunity and estimated document-latency savings. These results are not field Core Web Vitals and do not verify production hosting/CDN behaviour.
 
 **Status boundary:** this checkpoint verifies the test implementation and the 27 recorded contrast samples. It does not close manual hero/navigation contrast review, screen-reader testing, actual 200% zoom/text resizing, broader device/browser review, security review or production verification. WCAG 2.2 AA conformance is not claimed.
+
+
+## Behavioural-model language and interaction checkpoint — 26 December 2026
+
+A content review identified that the former label "Victim Loop" risked implying personal blame or a fixed identity, particularly where the accompanying description explicitly acknowledged repeated setbacks, limited options and unfair treatment. The public-facing label is now **Constrained Agency Loop** (short diagram/tab label: **Agency**). Its revised description distinguishes genuine external constraints from the possibility that some choices or sources of support may remain; its reflection prompt asks what is outside a person's control, what may be influenced and what support could widen their options. This is a language and model-framing refinement, not a claim that the loop is a validated psychological construct.
+
+The browser suite now checks all five loop selections against their expected titles, selected-state semantics and live announcements, and verifies that each selection supplies a description, reflection prompt, possible trigger, short-term function, possible cost and small experiment. The change also protects against the former "Victim Loop" label returning unnoticed. Verification is pending the new CI runs for the content and test commits.
