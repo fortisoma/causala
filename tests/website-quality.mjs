@@ -21,6 +21,9 @@ for (const status of ["Descriptive", "A perspective", "To be examined", "Require
   assert.ok(html.includes(status), "Evidence status " + status + " must be visible.");
 }
 assert.ok(html.includes("@media(prefers-reduced-motion:reduce)"), "Motion must respect reduced-motion preferences.");
+assert.ok(html.includes(".js .reveal{opacity:1;transform:none;transition:none}"), "Reduced-motion rules must override the JavaScript reveal state.");
+assert.ok(html.includes('<div class="loop-tabs" role="group" aria-label="Choose a behavioural loop">'), "The loop toggle controls must expose their accessible group name.");
+assert.ok(html.includes('<span aria-hidden="true">↗</span>'), "Decorative intro arrows must be hidden from assistive technology.");
 assert.ok(html.includes('src="assets/causala-causal-field.svg"'), "The hero must use the bespoke CAUSALA artwork asset.");
 assert.ok(html.includes('alt="" width="560" height="560" fetchpriority="high"'), "Decorative hero artwork must reserve layout space and load at high priority.");
 assert.ok(artwork.includes('<svg xmlns="http://www.w3.org/2000/svg"') && artwork.includes('viewBox="0 0 560 560"'), "The bespoke hero artwork must be a scalable vector.");
