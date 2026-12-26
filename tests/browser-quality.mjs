@@ -26,6 +26,17 @@ let browser;
 const failures = [];
 try {
   browser = await chromium.launch({ headless: true });
+  const reducedMotionPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await reducedMotionPage.emulateMedia({ reducedMotion: 'reduce' });
+  await reducedMotionPage.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+  const reducedMotionStyles = await reducedMotionPage.locator('.reveal').first().evaluate(el => {
+    const style = getComputedStyle(el);
+    return { opacity: style.opacity, transform: style.transform };
+  });
+  assert.equal(reducedMotionStyles.opacity, '1', 'reveal content must remain visible when reduced motion is requested');
+  assert.equal(reducedMotionStyles.transform, 'none', 'reveal content must not translate when reduced motion is requested');
+  await reducedMotionPage.close();
+
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on('pageerror', error => failures.push(`page error: ${error.message}`));
   page.on('requestfailed', request => {
@@ -41,6 +52,23 @@ try {
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200, 'homepage should load successfully');
   assert.match(await page.title(), /CAUSALA/, 'document title should identify CAUSALA');
+
+  for (const [selector, surface, label] of [
+    ['.eyebrow', 'body', 'light-section eyebrow'],
+    ['.intro-aside .mono', 'body', 'intro label'],
+    ['.intro-note p', 'body', 'intro note'],
+    ['.method-step .num', 'body', 'method step label'],
+    ['.method-step p', 'body', 'method body'],
+    ['.path-card .mono', '.path-card', 'pathway label'],
+    ['.path-card p', '.path-card', 'pathway body'],
+    ['.path-card .tagline', '.path-card', 'pathway maturity label'],
+    ['.boundary p', '.boundaries', 'boundary body'],
+    ['.hero-foot', '.hero', 'hero metadata'],
+    ['.cycle-caption', '.loops', 'loop diagram caption'],
+    ['.footer-bottom', 'footer', 'footer metadata']
+  ]) {
+    await assertContrast(page, selector, surface, 4.5, label);
+  }
 
   const heroImage = page.locator('.causal-field');
   await expectImageLoaded(heroImage);
@@ -100,8 +128,15 @@ try {
   assert.ok(!(await nav.evaluate(el => el.classList.contains('open'))));
   await page.screenshot({ path: 'artifacts/causala-mobile.png', fullPage: true });
 
+  await page.locator('.skip-link').focus();
+  const skipOutline = await page.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
+  assert.equal(skipOutline, 'rgb(250, 128, 109)', 'skip-link focus must use a high-contrast indicator over the dark hero');
+  await page.locator('.cta .btn').focus();
+  const lightSurfaceOutline = await page.locator('.cta .btn').evaluate(el => getComputedStyle(el).outlineColor);
+  assert.equal(lightSurfaceOutline, 'rgb(38, 35, 45)', 'focus on a light surface must use the dark high-contrast indicator');
+
   assert.deepEqual(failures, [], `browser runtime/console errors: ${failures.join(' | ')}`);
-  console.log('PASS: Chromium page load, hero asset, loop controls, keyboard navigation, responsive widths and mobile navigation.');
+  console.log('PASS: Chromium layout, interactions, accessibility contrast samples, reduced motion, keyboard navigation and mobile navigation.');
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
@@ -126,4 +161,34 @@ async function expectImageLoaded(locator) {
   await locator.evaluate(img => img.decode());
   const dimensions = await locator.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight }));
   assert.ok(dimensions.width > 0 && dimensions.height > 0, 'hero causal-field SVG should load');
+}
+
+
+async function assertContrast(page, selector, surfaceSelector, minimum, label) {
+  const colors = await page.evaluate(({ selector, surfaceSelector }) => ({
+    foreground: getComputedStyle(document.querySelector(selector)).color,
+    background: getComputedStyle(document.querySelector(surfaceSelector)).backgroundColor
+  }), { selector, surfaceSelector });
+  const ratio = contrastRatio(colors.foreground, colors.background);
+  assert.ok(ratio >= minimum, `${label} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1 (${colors.foreground} on ${colors.background})`);
+}
+
+function contrastRatio(foreground, background) {
+  const parse = value => {
+    const match = value.match(/rgba?\\(([^)]+)\\)/);
+    assert.ok(match, `Unsupported computed colour: ${value}`);
+    return match[1].split(',').map(part => Number.parseFloat(part.trim()));
+  };
+  const fg = parse(foreground), bg = parse(background);
+  const alpha = fg.length > 3 ? fg[3] : 1;
+  const blended = fg.slice(0, 3).map((channel, index) => channel * alpha + bg[index] * (1 - alpha));
+  const luminance = channels => {
+    const [r, g, b] = channels.map(channel => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const values = [luminance(blended), luminance(bg)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
 }
