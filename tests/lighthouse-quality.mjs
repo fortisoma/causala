@@ -40,6 +40,9 @@ try {
   assert.ok(result?.lhr, 'Lighthouse must return a report');
   const report = result.lhr;
   const score = category => report.categories[category]?.score ?? null;
+  for (const [category, minimum] of [['performance', 0.9], ['accessibility', 0.95], ['best-practices', 0.95], ['seo', 0.95]]) {
+    assert.ok(score(category) >= minimum, `Lighthouse ${category} score ${score(category)} is below the CI baseline ${minimum}`);
+  }
   const audit = id => {
     const item = report.audits[id];
     return item ? { score: item.score, displayValue: item.displayValue ?? null, numericValue: item.numericValue ?? null, explanation: item.explanation ?? null } : null;
@@ -70,9 +73,12 @@ try {
       unusedJavascript: audit('unused-javascript'),
       fontDisplay: audit('font-display'),
       tapTargets: audit('tap-targets'),
-      colorContrast: audit('color-contrast')
+      colorContrast: audit('color-contrast'),
+      deprecatedApis: audit('deprecations'),
+      efficientCachePolicy: audit('uses-long-cache-ttl'),
+      documentLatency: audit('document-latency-insight')
     },
-    note: 'Initial Lighthouse baseline. Scores and metrics are diagnostic evidence, not release approval or field Core Web Vitals.'
+    note: 'Local static-server Lighthouse baseline. Cache lifetime, compression and server-latency findings must be rechecked on the production hosting/CDN. Lab metrics are diagnostic evidence, not field Core Web Vitals or release approval.'
   };
   await writeFile('artifacts/lighthouse-report.json', JSON.stringify(report, null, 2));
   await writeFile('artifacts/lighthouse-summary.json', JSON.stringify(summary, null, 2));
