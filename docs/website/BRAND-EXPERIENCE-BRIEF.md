@@ -8,13 +8,15 @@ An original, intellectually sophisticated behavioural-intelligence experience—
 
 ## Core journeys
 1. Understand CAUSALA and its responsible approach to behavioural patterns.
-2. Explore each conceptual loop independently: Approval, Control, Avoidance, Victim and Rescuer.
+2. Explore each conceptual loop independently: Approval, Control, Avoidance, Constrained Agency (short label: Agency) and Rescuer.
 3. Understand the Observe → Map → Explain → Test → Learn method.
 4. Distinguish CAUSALA Personal from CAUSALA Organisations.
 5. Reach a genuine contact or future product pathway without implying unavailable functionality.
 
 ## Design direction
 Retain and evolve the current plum/night, warm-paper, lime, coral and lavender palette; Newsreader/Manrope/DM Mono typographic contrast; orbit/cycle visual language. Treat these as a starting identity, not a constraint against a stronger original art direction. Create bespoke loop diagrams, motion studies and editorial data visualisations. Each loop needs its own explorable state, explanation, reflective prompt and clear statement of conceptual limits.
+
+The Constrained Agency model must acknowledge genuine external constraints, limited options and unfair treatment. Its language must not imply that people are responsible for circumstances outside their control; reflection should distinguish what is outside a person's control, what may be influenceable and where support or systemic change may be needed.
 
 ## Required next work
 - Audit the complete existing HTML/CSS/JS before changing it.
