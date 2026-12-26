@@ -70,3 +70,15 @@ Both complete workflows passed on this exact commit:
 The pull-request workflow passed strict `npm ci --ignore-scripts --no-audit --no-fund` against the committed lockfile, followed by `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. The audit and browser checks therefore passed for the repository's current browser-test toolchain at this checkpoint. This does not establish that dependency alerts are enabled, nor does it replace periodic transitive-dependency review or production dependency governance.
 
 No production host was supplied or verified. TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache configuration, deployment permissions, rollback, external security scanning, privacy/data processing and operational ownership remain open. This is a static-source and CI checkpoint, not a penetration test, vulnerability assessment, privacy assessment or production security sign-off. PR #1 remains draft and unmerged; no deployment or release is authorised.
+
+
+## Documentation-head workflow verification — 26 December 2026
+
+The security review documentation was updated after the implementation evidence checkpoint. These documentation-only commits were themselves checked by GitHub Actions:
+- Accessibility review documentation push: [51887422363](https://github.com/fortisoma/causala/actions/runs/51887422363) — passed.
+- Security review documentation push: [51887425513](https://github.com/fortisoma/causala/actions/runs/51887425513) — passed.
+- Pull-request workflow for the updated review branch: [51887428147](https://github.com/fortisoma/causala/actions/runs/51887428147) — passed.
+
+Each workflow completed the static website quality and Chromium browser quality jobs. The Chromium job includes strict lockfile installation, high-severity dependency audit, browser checks, Lighthouse and audit-artifact upload. These runs verify the repository at the documentation checkpoint; they do not constitute new manual accessibility or production-host testing.
+
+The implementation evidence described above remains tied to its explicitly identified implementation baseline and artifact. Production TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache, deployment permissions, rollback, external security scanning, privacy/data processing and accountable operational ownership remain unverified. This is not a penetration test, privacy assessment or production security sign-off. No merge, deployment or release approval is claimed. PR #1 remains open, draft and unmerged.
