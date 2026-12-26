@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map((match) => match[1]).join("\\n");
+const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join("\n");
 
 assert.ok(html.includes("<main id=\"main-content\">"), "A main landmark and skip-link target must exist.");
 assert.ok(html.includes('href="#main-content"'), "A skip-to-content link must exist.");
@@ -13,11 +13,11 @@ assert.ok(html.includes('aria-live="polite"'), "Loop updates must be announced p
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(ids.length, new Set(ids).size, "HTML IDs must be unique.");
 
 const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-for (const anchor of anchors) assert.ok(ids.includes(anchor), `Internal link target #${anchor} must exist.`);
+for (const anchor of anchors) assert.ok(ids.includes(anchor), \`Internal link target #\${anchor} must exist.\`);
 
 assert.equal((script.match(/trigger:/g) || []).length, 5, "All five behavioural loop models must define structured insight.");
 new vm.Script(script, { filename: "inline-website.js" });
