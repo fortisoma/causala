@@ -66,7 +66,7 @@ const loopControls = Array.from({length: 10}, (_, index) =>
   makeElement({tagName: "BUTTON", classes: [index < 5 ? "cycle-node" : "loop-tab"], dataset: {loop: String(index % 5)}})
 );
 const cycleNodes = loopControls.slice(0, 5);
-const ids = ["loop-announcement", "loop-kicker", "loop-title", "loop-description", "loop-prompt", "loop-trigger", "loop-function", "loop-cost", "loop-experiment", "year"];
+const elementIds = ["loop-announcement", "loop-kicker", "loop-title", "loop-description", "loop-prompt", "loop-trigger", "loop-function", "loop-cost", "loop-experiment", "year"];
 const elementsById = Object.fromEntries(ids.map(id => [id, makeElement()]));
 const menuButton = makeElement({tagName: "BUTTON", classes: ["menu"]});
 const nav = makeElement({classes: ["navlinks"]});
