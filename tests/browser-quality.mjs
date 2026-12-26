@@ -196,10 +196,27 @@ try {
 
   const nodes = page.locator('.cycle-node[data-loop]');
   await nodes.nth(3).click();
-  assert.equal(await page.locator('#loop-title').textContent(), 'Victim Loop');
+  assert.equal(await page.locator('#loop-title').textContent(), 'Constrained Agency Loop');
   assert.equal(await nodes.nth(3).getAttribute('aria-pressed'), 'true');
   assert.equal(await nodes.nth(3).evaluate(el => el.tabIndex), 0);
   assert.equal(await nodes.nth(0).evaluate(el => el.tabIndex), -1);
+
+  const expectedLoopTitles = [
+    'Approval Loop',
+    'Control Loop',
+    'Avoidance Loop',
+    'Constrained Agency Loop',
+    'Rescuer Loop'
+  ];
+  for (let index = 0; index < expectedLoopTitles.length; index += 1) {
+    await tabs.nth(index).click();
+    assert.equal(await page.locator('#loop-title').textContent(), expectedLoopTitles[index], `loop ${index + 1} should render its corresponding title`);
+    assert.equal(await tabs.nth(index).getAttribute('aria-pressed'), 'true', `loop ${index + 1} tab should expose its selected state`);
+    assert.match(await page.locator('#loop-announcement').textContent(), new RegExp(expectedLoopTitles[index] + ' selected'));
+    for (const selector of ['#loop-description', '#loop-prompt', '#loop-trigger', '#loop-function', '#loop-cost', '#loop-experiment']) {
+      assert.ok((await page.locator(selector).textContent()).trim().length > 0, `loop ${index + 1} should provide ${selector}`);
+    }
+  }
 
   await nodes.nth(0).focus();
   await page.keyboard.press('ArrowRight');
