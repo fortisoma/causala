@@ -1,7 +1,8 @@
 # CAUSALA Accessibility Review
 
 **Review date:** 26 December 2026  
-**Reviewed commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`  
+**Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
+**Latest site-integrity checkpoint:** `2e661bc8c64f85d40788bf8364cd69583521815c`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -20,6 +21,8 @@ Automated checks include:
 - Mobile navigation open, Escape close, focus restoration and link-close checks.
 - Mobile behavioural-loop diagram geometry check to ensure its five controls do not overlap the central CAUSALA label.
 - Full-page desktop and mobile screenshot capture and visual inspection.
+- Verification that every in-page anchor resolves to an existing element.
+- Verification that local image and favicon assets return HTTP 200 in Chromium.
 
 ## Automated result
 
@@ -66,6 +69,19 @@ These are sampled combinations, not a substitute for checking every rendered tex
 - Exposed the loop toggle controls as a named group.
 - Added a CSS-drawn mobile menu icon to avoid exposing a decorative Unicode glyph as a label.
 - Preserved visible section content, original visual identity and responsive composition.
+
+
+## Subsequent site-integrity checkpoint
+
+A source review found that the footer labelled an in-page navigation link **“Enquiries”**, although no actual enquiry/contact channel is currently implemented. This wording could reasonably imply a service that does not exist. It has been changed to **“Next step”**; the site continues to disclose that products and programmes are in development.
+
+The browser suite now checks every in-page anchor against the rendered document and verifies that local image/favicon assets return HTTP 200. It also asserts that the footer does not advertise a live enquiry channel.
+
+Both CI workflows passed after these changes:
+- Push run [51873642404](https://github.com/fortisoma/causala/actions/runs/51873642404): static and Chromium jobs successful.
+- Pull-request run [51873647822](https://github.com/fortisoma/causala/actions/runs/51873647822): static and Chromium jobs successful.
+
+This is a site-integrity improvement, not closure of the outstanding manual accessibility, performance, security or contact-route release gates.
 
 ## Outstanding manual work
 
