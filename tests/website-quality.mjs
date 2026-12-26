@@ -40,15 +40,15 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(ids.length, new Set(ids).size, "HTML IDs must be unique.");
 
 // Static security guardrails: the current brochure site has no forms, API client or third-party scripts.
-assert.equal((html.match(/<form\\b/gi) || []).length, 0, "Do not expose a non-functional form without a verified submission endpoint.");
-assert.equal((html.match(/<script\\b[^>]*src=/gi) || []).length, 0, "Unexpected third-party JavaScript must not be introduced without security review.");
-assert.equal((html.match(/\\son[a-z]+\\s*=/gi) || []).length, 0, "Use reviewed script listeners rather than inline HTML event handlers.");
-const externalHosts = [...html.matchAll(/(?:href|src)=["']https?:\\/\\/([^/"']+)/gi)].map(match => match[1].toLowerCase());
+assert.equal((html.match(/<form\b/gi) || []).length, 0, "Do not expose a non-functional form without a verified submission endpoint.");
+assert.equal((html.match(/<script\b[^>]*src=/gi) || []).length, 0, "Unexpected third-party JavaScript must not be introduced without security review.");
+assert.equal((html.match(/\son[a-z]+\s*=/gi) || []).length, 0, "Use reviewed script listeners rather than inline HTML event handlers.");
+const externalHosts = [...html.matchAll(/(?:href|src)=["']https?:\/\/([^/"']+)/gi)].map(match => match[1].toLowerCase());
 for (const host of externalHosts) {
   assert.ok(["fonts.googleapis.com", "fonts.gstatic.com"].includes(host), "External origin requires explicit security review: " + host);
 }
-for (const link of html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)) {
-  assert.match(link[0], /rel=["'][^"']*\\bnoopener\\b[^"']*["']/i, "New-tab links must use rel=noopener.");
+for (const link of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+  assert.match(link[0], /rel=["'][^"']*\bnoopener\b[^"']*["']/i, "New-tab links must use rel=noopener.");
 }
 
 const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
