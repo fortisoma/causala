@@ -33,6 +33,11 @@ assert.ok(artwork.includes('<svg xmlns="http://www.w3.org/2000/svg"') && artwork
 assert.ok(artwork.includes('id="title"') && artwork.includes('id="desc"'), "The SVG must include an internal title and description.");
 
 assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
+assert.ok(html.includes('id="personal-pathway"') && html.includes('id="organisations-pathway"'), "Personal and organisational journeys must have distinct destinations.");
+assert.ok(html.includes('href="#personal-pathway"') && html.includes('href="#organisations-pathway"'), "Each audience card must link to its own journey.");
+assert.ok(html.includes("A reflective journey for an individual.") && html.includes("An evidence-led inquiry for a system."), "The two audience journeys must explain their distinct purpose.");
+assert.ok(html.includes("Proposed experience · Not available") && html.includes("Proposed capability pathway · Scope unvalidated"), "Detailed journeys must retain truthful maturity disclosures.");
+assert.ok(html.includes("lawful and ethical data use") && html.includes("no implication of clinical diagnosis or treatment"), "Journey content must preserve privacy, ethical and clinical boundaries.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
 assert.ok(html.includes("Five prompts for reflection · not fixed categories"), "The loop diagram must not imply the five conceptual models are a fixed sequence or classification.");
