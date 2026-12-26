@@ -105,6 +105,15 @@ try {
     assert.equal(assetResponse.status(), 200, `local asset must load successfully: ${asset}`);
   }
   assert.equal(await page.locator('footer').getByRole('link', { name: 'Next step' }).count(), 1, 'footer navigation must not imply a live enquiries channel before one exists');
+  assert.equal(await page.locator('.path-card a[href="#personal-pathway"]').count(), 1, 'the Personal card must link to its own journey');
+  assert.equal(await page.locator('.path-card a[href="#organisations-pathway"]').count(), 1, 'the Organisations card must link to its own journey');
+  await page.locator('.path-card a[href="#personal-pathway"]').click();
+  assert.equal(new URL(page.url()).hash, '#personal-pathway', 'the Personal journey link must navigate to its dedicated destination');
+  assert.equal(await page.locator('#personal-pathway').getByRole('heading', { name: 'A reflective journey for an individual.' }).count(), 1, 'the Personal journey must expose its distinct heading');
+  await page.locator('.path-card a[href="#organisations-pathway"]').click();
+  assert.equal(new URL(page.url()).hash, '#organisations-pathway', 'the Organisations journey link must navigate to its dedicated destination');
+  assert.equal(await page.locator('#organisations-pathway').getByRole('heading', { name: 'An evidence-led inquiry for a system.' }).count(), 1, 'the Organisations journey must expose its distinct heading');
+  assert.equal(await page.locator('.path-detail-card .path-status').count(), 2, 'both detailed journeys must retain explicit maturity disclosures');
   assert.equal(await page.getByRole('banner').count(), 1, 'the page must expose one banner landmark');
   assert.equal(await page.getByRole('main').count(), 1, 'the page must expose one main landmark');
   assert.equal(await page.getByRole('contentinfo').count(), 1, 'the page must expose one contentinfo landmark');
