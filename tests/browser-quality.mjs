@@ -197,6 +197,7 @@ try {
   await page.screenshot({ path: 'artifacts/causala-desktop.png', fullPage: true });
 
   const tabs = page.locator('.loop-tabs button[data-loop]');
+  assert.equal(await page.locator('.cycle-caption').textContent(), 'Five prompts for reflection · not fixed categories', 'the diagram must frame loops as prompts rather than fixed categories');
   await tabs.nth(2).click();
   await page.locator('#loop-title').waitFor();
   assert.equal(await page.locator('#loop-title').textContent(), 'Avoidance Loop');
