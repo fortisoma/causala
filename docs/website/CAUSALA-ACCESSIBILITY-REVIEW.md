@@ -210,3 +210,20 @@ The following items remain open and must be completed before claiming WCAG 2.2 A
 ## Governance
 
 This is an engineering checkpoint, not a conformance certificate or release approval. The pull request remains draft. No merge or deployment is authorised by this report.
+
+
+## Latest contrast-evidence checkpoint — 26 December 2026
+
+The contrast evidence-export implementation is committed at `383c463cc24a3928f60ae7d530efbaf7cd44cd3e`. Both workflows completed successfully:
+
+- Push run [51878088953](https://github.com/fortisoma/causala/actions/runs/51878088953): static website quality and Chromium browser quality passed.
+- Pull-request run [51878094833](https://github.com/fortisoma/causala/actions/runs/51878094833): static website quality and Chromium browser quality passed.
+- PR artifact: `causala-browser-and-lighthouse-audit` (artifact ID `17883799617`).
+
+The browser suite exported 27 explicit foreground/background contrast samples to `contrast-samples.json`. All 27 measured ratios meet the configured 4.5:1 text threshold. The lowest measured ratio is 4.79:1 (boundary-section body copy); the highest is 18.08:1 (white text on the dark CTA button). The primary lime action measures 14.57:1; the active loop index measures 10.25:1 and active loop name 12.72:1. These are the exact sampled DOM combinations from this run, not an exhaustive scan of every rendered text element or every composited gradient position.
+
+The axe report contains zero confirmed automated violations at 1440px and 390px. It still retains incomplete colour-contrast candidates for the hero, brand/navigation and artwork-adjacent elements where gradients, pseudo-elements, decorative content or partial occlusion prevent reliable automated background calculation. Those candidates remain manual-review work and are not counted as passed.
+
+Lighthouse 12.8.2 on the local static-server preview reported Performance 100, Accessibility 100, Best Practices 100 and SEO 100. Lab metrics: FCP 121.8 ms, LCP 121.8 ms, CLS 0.021, TBT 0 ms and Speed Index 146 ms. The report still identifies a local cache-policy opportunity and estimated document-latency savings. These results are not field Core Web Vitals and do not verify production hosting/CDN behaviour.
+
+**Status boundary:** this checkpoint verifies the test implementation and the 27 recorded contrast samples. It does not close manual hero/navigation contrast review, screen-reader testing, actual 200% zoom/text resizing, broader device/browser review, security review or production verification. WCAG 2.2 AA conformance is not claimed.
