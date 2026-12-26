@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
+import chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 
 const root = process.cwd();
@@ -23,10 +24,10 @@ const server = createServer(async (req, res) => {
 });
 
 await new Promise(resolve => server.listen(4174, '127.0.0.1', resolve));
-let browserServer;
+let chrome;
 try {
-  browserServer = await chromium.launchServer({ headless: true, args: ['--no-sandbox'] });
-  const port = Number(new URL(browserServer.wsEndpoint()).port);
+  chrome = await chromeLauncher.launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless', '--no-sandbox', '--disable-dev-shm-usage'] });
+  const port = chrome.port;
   assert.ok(Number.isInteger(port) && port > 0, 'Chromium must expose a DevTools debugging port');
   const result = await lighthouse('http://127.0.0.1:4174/', {
     port,
@@ -77,6 +78,6 @@ try {
   await writeFile('artifacts/lighthouse-summary.json', JSON.stringify(summary, null, 2));
   console.log(JSON.stringify(summary, null, 2));
 } finally {
-  if (browserServer) await browserServer.close();
+  if (chrome) await chrome.kill();
   await new Promise(resolve => server.close(resolve));
 }
