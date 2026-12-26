@@ -10,6 +10,8 @@ assert.ok(html.includes('href="#main-content"'), "A skip-to-content link must ex
 assert.ok(html.includes('aria-controls="primary-navigation"'), "The mobile menu must identify its controlled navigation.");
 assert.ok(html.includes('id="primary-navigation"'), "The controlled navigation landmark must exist.");
 assert.ok(html.includes('aria-live="polite"'), "Loop updates must be announced politely.");
+assert.ok(html.includes("@media(prefers-reduced-motion:reduce)"), "Motion must respect reduced-motion preferences.");
+assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
 
