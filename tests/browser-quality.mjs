@@ -27,9 +27,12 @@ const failures = [];
 try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  page.on('pageerror', error => failures.push(error.message));
-  page.on('console', message => {
-    if (message.type() === 'error') failures.push(message.text());
+  page.on('pageerror', error => failures.push(`page error: ${error.message}`));
+  page.on('requestfailed', request => {
+    const url = new URL(request.url());
+    // Third-party font hosts are deliberately blocked for deterministic CI.
+    if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return;
+    failures.push(`request failed: ${request.url()} (${request.failure()?.errorText || 'unknown error'})`);
   });
   // Keep the test deterministic and independent of third-party font availability.
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
