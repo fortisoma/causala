@@ -292,7 +292,7 @@ try {
   await page.keyboard.press('Home');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.loop), '0');
 
-  // A 720 CSS-pixel viewport approximates a 1440px desktop at 200% browser zoom.
+  // Narrow viewport reflow proxy only; this does not emulate browser zoom or text-only resizing.
   for (const width of [1440, 1024, 768, 720, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(100);
