@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `5478fa77020b67622e1cd248733e45df79c65c52`  
+**Latest verified engineering checkpoint:** `e1f53ffdd47faf6904167aedf48f1183be0a908f`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -429,3 +429,20 @@ The axe artifact retains incomplete colour-contrast candidates for human review 
 Lighthouse is a local static-server lab result. It does not establish field Core Web Vitals, production CDN/cache behaviour, TLS, geographic performance or hosting response headers. The contrast figures are 33 selected text samples and three selected non-text boundaries, not an exhaustive audit of every element or gradient position.
 
 The test correction closes the current automated keyboard-focus regression. It does not close the manual WCAG 2.2 AA assessment, real desktop/mobile screen-reader testing, actual 200% browser zoom and text-only resizing, broader browser/device review, complete manual contrast review, production security review or release approval. No WCAG 2.2 AA conformance is claimed.
+
+
+## Documentation and verification checkpoint — 26 December 2026
+
+The isolated keyboard-focus regression correction and the subsequent accessibility/conversion documentation updates are now present on branch head `e1f53ffdd47faf6904167aedf48f1183be0a908f`.
+
+The latest complete workflows on that exact head both passed:
+- Push run [51884968410](https://github.com/fortisoma/causala/actions/runs/51884968410).
+- Pull-request run [51884973453](https://github.com/fortisoma/causala/actions/runs/51884973453).
+
+The pull-request workflow completed both jobs successfully: static website quality and Chromium browser quality. The browser job includes the locked dependency installation, Chromium browser checks, Lighthouse baseline and audit-artifact upload. The latest pull-request artifact is `causala-browser-and-lighthouse-audit` (artifact ID `17887870391`).
+
+The latest test correction isolates the skip-link keyboard test on a fresh page, sends an actual Tab keypress and verifies the first keyboard stop and coral focus indicator. This corrects test-state contamination from earlier in-page navigation; it does not change the page's design or behaviour.
+
+The branch also now contains `CAUSALA-CONVERSION-AND-TRUST-FOUNDATIONS.md`, which records the current absence of a live product, enquiry endpoint, booking/waitlist, analytics or data-collection flow, and defines the evidence and accountable operational decisions required before any are introduced. This is a design checkpoint, not approval to collect data or launch a service.
+
+**Open gates remain unchanged:** manual screen-reader testing, full manual contrast review, actual 200% browser zoom and text-only resizing, real-device target-spacing review, broader browser/device testing, dependency/security review, production-host verification and accurate legal/privacy/contact foundations. No WCAG 2.2 AA conformance, production security sign-off, merge, deployment or release approval is claimed.
