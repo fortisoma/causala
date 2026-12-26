@@ -186,9 +186,12 @@ try {
   const nav = page.locator('.navlinks');
   await menu.click();
   assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+  assert.equal(await menu.getAttribute('aria-label'), 'Close navigation');
+  assert.equal(await menu.locator('.menu-icon').getAttribute('aria-hidden'), 'true');
   assert.ok(await nav.evaluate(el => el.classList.contains('open')));
   await page.keyboard.press('Escape');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(await menu.getAttribute('aria-label'), 'Open navigation');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu')), true);
   await menu.click();
   await nav.locator('a[href="#approach"]').click();
