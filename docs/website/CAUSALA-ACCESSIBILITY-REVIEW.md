@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `497201c719ad13ea9949eae03eb157e90d0983fa`  
+**Latest verified engineering checkpoint:** `2ec4d75994d6ae79908e5abc46e479fc8d879293`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
