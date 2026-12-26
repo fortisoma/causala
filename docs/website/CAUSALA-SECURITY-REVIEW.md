@@ -40,3 +40,20 @@ These controls depend on the selected hosting platform/CDN and cannot be verifie
 ## Conclusion
 
 No critical issue was identified in this narrow static-source inspection, but this is **not** a penetration test, vulnerability assessment, privacy assessment or production security sign-off. No deployment is authorised by this document. The security gates above remain open until verified against the actual hosting environment.
+
+
+## Superseding current-head dependency and CI checkpoint — 26 December 2026
+
+This section supersedes earlier workflow-status and dependency-audit references above.
+
+Reviewed branch head: `71a37d72e262380a97e47aad3f4e0d363b271327`.
+
+Both complete workflows passed on this exact head:
+- Push run [51886781181](https://github.com/fortisoma/causala/actions/runs/51886781181).
+- Pull-request run [51886785605](https://github.com/fortisoma/causala/actions/runs/51886785605).
+
+The pull-request Chromium job passed strict `npm ci --ignore-scripts --no-audit --no-fund` against the committed lockfile, followed by `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. All job cleanup steps completed successfully. The workflow uses read-only repository permissions and does not regenerate or commit lockfiles.
+
+The dependency check covers the browser-test toolchain in this repository. It does not replace periodic transitive-dependency review, dependency-alert configuration verification or production dependency governance.
+
+No production host was supplied or verified in this review. TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache configuration, deployment permissions, rollback, privacy/data processing and external security scanning remain open. This remains a static-source and CI checkpoint, not a penetration test, privacy assessment or production security sign-off. PR #1 remains draft and unmerged; no deployment or release is authorised.
