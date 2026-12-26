@@ -57,3 +57,16 @@ The pull-request Chromium job passed strict `npm ci --ignore-scripts --no-audit 
 The dependency check covers the browser-test toolchain in this repository. It does not replace periodic transitive-dependency review, dependency-alert configuration verification or production dependency governance.
 
 No production host was supplied or verified in this review. TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache configuration, deployment permissions, rollback, privacy/data processing and external security scanning remain open. This remains a static-source and CI checkpoint, not a penetration test, privacy assessment or production security sign-off. PR #1 remains draft and unmerged; no deployment or release is authorised.
+
+
+## Superseding current-head dependency and CI checkpoint — 26 December 2026
+
+This checkpoint supersedes the earlier workflow-status and dependency-audit references above. The reviewed implementation baseline is commit `c845390e553b901e20da3c017b527b56dcd6113d`.
+
+Both complete workflows passed on this exact commit:
+- Push run [51887084667](https://github.com/fortisoma/causala/actions/runs/51887084667).
+- Pull-request run [51887086458](https://github.com/fortisoma/causala/actions/runs/51887086458).
+
+The pull-request workflow passed strict `npm ci --ignore-scripts --no-audit --no-fund` against the committed lockfile, followed by `npm audit --audit-level=high`, Chromium installation, real-browser checks, Lighthouse and audit-artifact upload. The audit and browser checks therefore passed for the repository's current browser-test toolchain at this checkpoint. This does not establish that dependency alerts are enabled, nor does it replace periodic transitive-dependency review or production dependency governance.
+
+No production host was supplied or verified. TLS/HSTS, CSP, response headers, DNS/domain controls, CDN/cache configuration, deployment permissions, rollback, external security scanning, privacy/data processing and operational ownership remain open. This is a static-source and CI checkpoint, not a penetration test, vulnerability assessment, privacy assessment or production security sign-off. PR #1 remains draft and unmerged; no deployment or release is authorised.
