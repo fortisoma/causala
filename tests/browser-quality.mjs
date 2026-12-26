@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
+import axe from 'axe-core';
 
 const root = process.cwd();
 const mime = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml' };
@@ -101,6 +102,26 @@ try {
   const heroImage = page.locator('.causal-field');
   await expectImageLoaded(heroImage);
   await revealAllSections(page);
+  await page.addScriptTag({ content: axe.source });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+    const axeViolations = await page.evaluate(async () => {
+      const result = await axe.run(document, {
+        runOnly: {
+          type: 'tag',
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+        }
+      });
+      return result.violations.map(violation => ({
+        id: violation.id,
+        impact: violation.impact,
+        help: violation.help,
+        targets: violation.nodes.map(node => node.target)
+      }));
+    });
+    assert.deepEqual(axeViolations, [], `axe WCAG 2.2 A/AA violations at ${width}px: ${JSON.stringify(axeViolations)}`);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(750);
   await page.screenshot({ path: 'artifacts/causala-desktop.png', fullPage: true });
