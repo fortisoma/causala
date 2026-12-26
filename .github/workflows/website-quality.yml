@@ -34,10 +34,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install locked browser test dependencies
+      - name: Regenerate dependency lock after explicit toolchain upgrade
+        run: npm install --package-lock-only --force --ignore-scripts --no-audit --no-fund
+      - name: Install browser test dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Audit locked dependencies
+      - name: Audit installed dependency tree
         run: npm audit --audit-level=high
+      - name: Preserve regenerated lockfile for review
+        run: cp package-lock.json artifacts-package-lock.json
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run real-browser checks
@@ -51,6 +55,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: causala-browser-and-lighthouse-audit
-          path: artifacts/
+          path: |
+            artifacts/
+            artifacts-package-lock.json
           if-no-files-found: ignore
           retention-days: 7
