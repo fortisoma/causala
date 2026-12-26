@@ -59,6 +59,9 @@ try {
     ['.method-head .eyebrow', 'body', 'light-section eyebrow'],
     ['.intro-aside .eyebrow', 'body', 'intro eyebrow'],
     ['.intro-aside .mono', 'body', 'intro label'],
+    ['.intro-aside .body', 'body', 'intro supporting text'],
+    ['.intro-main .body', 'body', 'intro explanation'],
+    ['.boundary-grid .body', '.boundaries', 'boundary introduction'],
     ['.intro-note p', 'body', 'intro note'],
     ['.method-step .num', 'body', 'method step label'],
     ['.method-step p', 'body', 'method body'],
@@ -137,9 +140,11 @@ try {
   await page.locator('.skip-link').focus();
   const skipOutline = await page.locator('.skip-link').evaluate(el => getComputedStyle(el).outlineColor);
   assert.equal(skipOutline, 'rgb(250, 128, 109)', 'skip-link focus must use a high-contrast indicator over the dark hero');
+  assert.ok(contrastRatio(skipOutline, 'rgb(23, 21, 29)') >= 3, 'skip-link focus indicator must reach 3:1 against the dark hero');
   await page.locator('.cta .btn').focus();
   const lightSurfaceOutline = await page.locator('.cta .btn').evaluate(el => getComputedStyle(el).outlineColor);
   assert.equal(lightSurfaceOutline, 'rgb(38, 35, 45)', 'focus on a light surface must use the dark high-contrast indicator');
+  assert.ok(contrastRatio(lightSurfaceOutline, 'rgb(215, 243, 106)') >= 3, 'light-surface focus indicator must reach 3:1 against the CTA background');
 
   assert.deepEqual(failures, [], `browser runtime/console errors: ${failures.join(' | ')}`);
   console.log('PASS: Chromium layout, interactions, accessibility contrast samples, reduced motion, keyboard navigation and mobile navigation.');
