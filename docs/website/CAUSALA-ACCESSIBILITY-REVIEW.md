@@ -358,3 +358,14 @@ The caption refinement passed both complete workflows on commit `046baeaf5008593
 - Pull-request run [51882682975](https://github.com/fortisoma/causala/actions/runs/51882682975).
 
 Both workflows passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. The five loop models remain conceptual prompts, not validated diagnostic, predictive or causal instruments.
+
+
+## Mobile touch-target checkpoint — 26 December 2026
+
+The mobile Chromium suite now checks that each of the five loop diagram controls, each of the five loop tabs and the mobile navigation trigger has a bounding box of at least 24 × 24 CSS pixels at a 390px viewport. The first run exposed that the menu trigger was below the minimum. The button was corrected to a 44 × 44 CSS-pixel minimum target, with its existing three-line icon centred inside it.
+
+The corrected change passed both full workflows on commit `d8d0f2e1861347c0859d6250043b9b926bd0fc1f`:
+- Push run [51883192035](https://github.com/fortisoma/causala/actions/runs/51883192035).
+- Pull-request run [51883198619](https://github.com/fortisoma/causala/actions/runs/51883198619).
+
+Both passed static quality, Chromium real-browser checks, Lighthouse and audit-artifact upload. The 24 × 24 check is an automated minimum-size assertion; it does not replace a full WCAG 2.2 target-spacing assessment on real devices or touch assistive-technology testing.
