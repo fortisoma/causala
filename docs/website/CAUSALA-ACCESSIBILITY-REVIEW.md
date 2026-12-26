@@ -393,3 +393,39 @@ The artifact reports zero confirmed automated axe violations at the 1440px and 3
 Lighthouse 12.8.2 on the local static-server preview reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP/LCP were 170.4 ms, CLS 0.031, TBT 0 ms and Speed Index 190 ms. The report continues to flag a local cache-policy resource and a document-latency opportunity; production hosting/CDN behaviour and field Core Web Vitals remain unverified.
 
 **Validation boundary:** Playwright forced-colours emulation verifies the authored CSS and browser behaviour under emulation. It is not a substitute for testing Windows High Contrast on a real Windows device, nor does it establish compatibility with every assistive technology. Actual 200% browser zoom/text-only resizing, desktop/mobile screen-reader testing, broader browser/device review, full manual contrast review, security and production verification remain open. WCAG 2.2 AA conformance is not claimed.
+
+
+## Isolated keyboard-focus regression and complete verification — 26 December 2026
+
+The keyboard-visible skip-link assertion previously reused the main browser page after the audience-journey navigation checks had changed its URL fragment and focus context. The test now creates a fresh Chromium page, loads the homepage, sends a real Tab keypress and asserts that the skip link is the first keyboard stop with the expected coral focus indicator. This is a test-isolation correction; no website design or user-facing behaviour changed.
+
+The correction was committed as `1a6bd2703feea30353013f723b424ead8b8eb2f5` and passed both complete GitHub Actions workflows:
+- Push run [51884705758](https://github.com/fortisoma/causala/actions/runs/51884705758).
+- Pull-request run [51884708789](https://github.com/fortisoma/causala/actions/runs/51884708789).
+
+Both runs passed static website quality, locked dependency installation, Chromium installation, all real-browser checks, Lighthouse and audit-artifact upload.
+
+The pull-request artifact (ID `17887038916`) contains desktop and mobile screenshots, all five individual loop-state captures, the axe report, contrast samples and the Lighthouse report. Its measured results are:
+
+| Evidence | Result |
+|---|---:|
+| Explicit text contrast samples | 33 |
+| Lowest sampled text contrast | 4.79:1 |
+| Highest sampled text contrast | 18.08:1 |
+| Explicit non-text boundary samples | 3 |
+| Lowest sampled non-text contrast | 4.32:1 |
+| axe confirmed automated violations | 0 at 1440px and 390px |
+| Lighthouse Performance | 100 |
+| Lighthouse Accessibility | 100 |
+| Lighthouse Best Practices | 100 |
+| Lighthouse SEO | 100 |
+| First Contentful Paint / Largest Contentful Paint | 130.9 ms / 130.9 ms |
+| Cumulative Layout Shift | 0.031 |
+| Total Blocking Time | 0 ms |
+| Speed Index | 150 ms |
+
+The axe artifact retains incomplete colour-contrast candidates for human review (22 targets in the 1440px scan and 17 in the 390px scan), primarily where gradients, pseudo-elements or decorative content prevent axe from determining the effective background. These are not recorded as confirmed violations, but remain manual-review work.
+
+Lighthouse is a local static-server lab result. It does not establish field Core Web Vitals, production CDN/cache behaviour, TLS, geographic performance or hosting response headers. The contrast figures are 33 selected text samples and three selected non-text boundaries, not an exhaustive audit of every element or gradient position.
+
+The test correction closes the current automated keyboard-focus regression. It does not close the manual WCAG 2.2 AA assessment, real desktop/mobile screen-reader testing, actual 200% browser zoom and text-only resizing, broader browser/device review, complete manual contrast review, production security review or release approval. No WCAG 2.2 AA conformance is claimed.
