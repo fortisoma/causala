@@ -208,8 +208,11 @@ try {
     'Constrained Agency Loop',
     'Rescuer Loop'
   ];
+  const expectedLoopLabels = ['Approval', 'Control', 'Avoidance', 'Agency', 'Rescuer'];
   for (let index = 0; index < expectedLoopTitles.length; index += 1) {
     await tabs.nth(index).click();
+    assert.equal(await tabs.nth(index).textContent(), `0${index + 1} ${expectedLoopLabels[index]}`, `loop ${index + 1} tab should show its approved visible label`);
+    assert.equal(await nodes.nth(index).locator('b').textContent(), expectedLoopLabels[index], `loop ${index + 1} diagram control should show its approved visible label`);
     assert.equal(await page.locator('#loop-title').textContent(), expectedLoopTitles[index], `loop ${index + 1} should render its corresponding title`);
     assert.equal(await tabs.nth(index).getAttribute('aria-pressed'), 'true', `loop ${index + 1} tab should expose its selected state`);
     assert.match(await page.locator('#loop-announcement').textContent(), new RegExp(expectedLoopTitles[index] + ' selected'));
