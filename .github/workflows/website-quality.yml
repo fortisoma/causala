@@ -35,7 +35,16 @@ jobs:
         with:
           node-version: 22
       - name: Install browser test dependency
-        run: npm install --no-package-lock
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Upload generated dependency lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: causala-package-lock-bootstrap
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run real-browser checks
