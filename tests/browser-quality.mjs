@@ -197,7 +197,8 @@ try {
   await page.keyboard.press('Home');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.loop), '0');
 
-  for (const width of [1024, 768, 390, 360, 320]) {
+  // A 720 CSS-pixel viewport approximates a 1440px desktop at 200% browser zoom.
+  for (const width of [1440, 1024, 768, 720, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(100);
     const dimensions = await page.evaluate(() => ({
