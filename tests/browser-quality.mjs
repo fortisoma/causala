@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 
@@ -10,9 +10,12 @@ const mime = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
-    const file = normalize(join(root, relative));
-    if (!file.startsWith(root)) throw new Error('Invalid path');
+    const relativePath = pathname === '/' ? 'index.html' : pathname.slice(1);
+    const file = resolve(root, relativePath);
+    const pathFromRoot = relative(root, file);
+    if (pathFromRoot === '..' || pathFromRoot.startsWith(`..${sep}`) || isAbsolute(pathFromRoot)) {
+      throw new Error('Invalid path');
+    }
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': mime[extname(file)] || 'application/octet-stream' });
     res.end(body);
