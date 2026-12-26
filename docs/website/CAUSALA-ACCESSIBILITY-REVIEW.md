@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest site-integrity checkpoint:** `2e661bc8c64f85d40788bf8364cd69583521815c`  
+**Latest verified engineering checkpoint:** `0b6df00b9bb3cc0722531e67713277fb3b117ad8`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -70,6 +70,34 @@ These are sampled combinations, not a substitute for checking every rendered tex
 - Added a CSS-drawn mobile menu icon to avoid exposing a decorative Unicode glyph as a label.
 - Preserved visible section content, original visual identity and responsive composition.
 
+
+
+## Lighthouse baseline
+
+Lighthouse 12.8.2 now runs in both push and pull-request CI workflows against a local static-server preview. The job retains the full Lighthouse JSON report and a compact metrics summary as CI artifacts.
+
+Latest verified pull-request run: [51874504531](https://github.com/fortisoma/causala/actions/runs/51874504531).
+
+| Lighthouse category | Result |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+Lab metrics from this local preview:
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 118 ms |
+| Largest Contentful Paint | 118 ms |
+| Cumulative Layout Shift | 0.031 |
+| Total Blocking Time | 0 ms |
+| Speed Index | 122 ms |
+
+The first Lighthouse pass identified a deprecated explicit `overflow: visible` declaration on the hero image. That declaration was removed, after which the Best Practices score rose from 82 to 100 and the deprecated-API audit cleared. CI now enforces minimum category scores of 90 for Performance and 95 for Accessibility, Best Practices and SEO.
+
+**Important measurement boundary:** these are lab results from a local static server, not field Core Web Vitals. The local server does not model production CDN caching, compression, TLS, geographic latency or real-user devices. Lighthouse flags a cache-policy opportunity and document-latency savings in this local environment; these must be reassessed against the actual production host/CDN before launch.
 
 ## Subsequent site-integrity checkpoint
 
