@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Initial accessibility review commit:** `019b0595923091fd459df7ce240c6ad9dcf71748`
-**Latest verified engineering checkpoint:** `428ec819ad7ca7cec67d619eb64e800b83cf3a84`  
+**Latest verified engineering checkpoint:** `5478fa77020b67622e1cd248733e45df79c65c52`  
 **Status:** In progress — automated checks pass; manual assistive-technology review remains open.
 
 ## Scope
@@ -124,6 +124,31 @@ The earlier checkpoint above was superseded by commit `428ec819ad7ca7cec67d619eb
 The current run's retained Lighthouse summary reports Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP and LCP were each 197 ms, CLS 0.031, TBT 0 ms and Speed Index 222 ms in the local static-server lab. Lighthouse also flags one cache-policy resource and an estimated 27 KiB document-latency opportunity in this local setup; production CDN/cache behaviour remains unverified.
 
 The 720px test is explicitly a viewport/reflow proxy. Actual 200% browser zoom and text-only resizing remain manual checks. No screen-reader testing has been claimed or inferred from these CI results.
+
+## Reproducible test dependencies — 26 December 2026
+
+The browser-test toolchain now has a committed npm lockfile:
+- `package-lock.json` uses lockfile version 3 and records 205 package entries.
+- Its root direct dependencies match the exact versions in `package.json`: axe-core 4.14.1, chrome-launcher 1.2.0, Lighthouse 12.8.2 and Playwright 1.56.1.
+- CI now installs with `npm ci --ignore-scripts --no-audit --no-fund`; it no longer generates a lockfile during the workflow.
+- Pull-request workflow [51877036450](https://github.com/fortisoma/causala/actions/runs/51877036450) passed static quality, strict lockfile-based dependency installation, Chromium installation, real-browser checks, Lighthouse and artifact upload.
+
+The lockfile improves reproducibility; it does not constitute a dependency vulnerability audit. Automated npm audit is disabled in the CI install and remains a separate security-review item.
+
+## Latest lockfile-backed Lighthouse baseline — 26 December 2026
+
+Pull-request run [51876933342](https://github.com/fortisoma/causala/actions/runs/51876933342) completed all jobs successfully using the committed lockfile and strict `npm ci` workflow.
+
+| Lighthouse category | Result |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+Lab metrics from this local static-server run: FCP 174.5 ms, LCP 174.5 ms, CLS 0.019, TBT 0 ms and Speed Index 191 ms. The report still identifies one cache-policy resource and a 27 KiB document-latency opportunity in the local environment. Production hosting/CDN behaviour and field Core Web Vitals remain unverified.
+
+The matching axe artifact continues to report zero automated violations at 1440px and 390px. It retains incomplete colour-contrast candidates where gradients, pseudo-elements or decorative-only content prevent reliable automated background determination. The mobile centre-label candidate is not a confirmed failure; the native-size 390px screenshot shows the CAUSALA centre label visually unobstructed by the five loop controls. This visual inspection does not replace manual foreground/background sampling or assistive-technology testing.
 
 ## Manual assistive-technology test protocol
 
