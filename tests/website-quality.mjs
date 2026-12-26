@@ -116,7 +116,7 @@ assert.equal(elementsById["loop-title"].textContent, "Approval Loop", "The initi
 assert.equal(elementsById["loop-announcement"].textContent.startsWith("Approval Loop selected."), true, "The initial loop must be announced.");
 for (let index = 0; index < 5; index++) {
   loopControls[5 + index].dispatch("click");
-  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index], "Selecting each loop tab must update its detail.");
+  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Constrained Agency Loop", "Rescuer Loop"][index], "Selecting each loop tab must update its detail.");
   assert.equal(elementsById["loop-trigger"].textContent.length > 0, true, "Each loop must expose its possible trigger.");
   assert.equal(elementsById["loop-function"].textContent.length > 0, true, "Each loop must expose its short-term function.");
   assert.equal(elementsById["loop-cost"].textContent.length > 0, true, "Each loop must expose its possible cost.");
@@ -126,8 +126,8 @@ for (let index = 0; index < 5; index++) {
 }
 for (let index = 0; index < 5; index++) {
   cycleNodes[index].dispatch("click");
-  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index], "Selecting each diagram node must update its detail.");
-  assert.equal(elementsById["loop-announcement"].textContent.startsWith(["Approval Loop", "Control Loop", "Avoidance Loop", "Victim Loop", "Rescuer Loop"][index] + " selected."), true, "Diagram selection must update the accessible announcement.");
+  assert.equal(elementsById["loop-title"].textContent, ["Approval Loop", "Control Loop", "Avoidance Loop", "Constrained Agency Loop", "Rescuer Loop"][index], "Selecting each diagram node must update its detail.");
+  assert.equal(elementsById["loop-announcement"].textContent.startsWith(["Approval Loop", "Control Loop", "Avoidance Loop", "Constrained Agency Loop", "Rescuer Loop"][index] + " selected."), true, "Diagram selection must update the accessible announcement.");
 }
 cycleNodes[0].dispatch("keydown", {key: "ArrowRight"});
 assert.equal(elementsById["loop-title"].textContent, "Control Loop", "Arrow navigation must advance to the next loop.");
