@@ -35,6 +35,11 @@ assert.ok(artwork.includes('id="title"') && artwork.includes('id="desc"'), "The 
 assert.equal((html.match(/class="path-status"/g) || []).length, 2, "Both audience pathways must disclose their current maturity.");
 assert.ok(html.includes('id="loop-trigger"') && html.includes('id="loop-function"') && html.includes('id="loop-cost"') && html.includes('id="loop-experiment"'), "The loop detail experience must expose trigger, function, cost and experiment.");
 assert.equal((html.match(/data-loop="[0-4]"/g) || []).length, 10, "Each of the five loops must have a diagram control and a tab control.");
+const expectedLoopLabels = ["Approval", "Control", "Avoidance", "Agency", "Rescuer"];
+const diagramLabels = [...html.matchAll(/class="cycle-node[^"]*"[^>]*data-loop="[0-4]"[^>]*><span>\\d+<\\/span><b>([^<]+)<\\/b>/g)].map(match => match[1]);
+const tabLabels = [...html.matchAll(/<button[^>]*data-loop="[0-4]"[^>]*>\\d+ ([^<]+)<\\/button>/g)].map(match => match[1]);
+assert.deepEqual(diagramLabels, expectedLoopLabels, "Diagram controls must use the approved visible loop labels.");
+assert.deepEqual(tabLabels, expectedLoopLabels, "Loop tabs must use the approved visible loop labels.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(ids.length, new Set(ids).size, "HTML IDs must be unique.");
