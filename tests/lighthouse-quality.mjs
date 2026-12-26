@@ -23,10 +23,10 @@ const server = createServer(async (req, res) => {
 });
 
 await new Promise(resolve => server.listen(4174, '127.0.0.1', resolve));
-let browser;
+let browserServer;
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
-  const port = Number(new URL(browser.wsEndpoint()).port);
+  browserServer = await chromium.launchServer({ headless: true, args: ['--no-sandbox'] });
+  const port = Number(new URL(browserServer.wsEndpoint()).port);
   assert.ok(Number.isInteger(port) && port > 0, 'Chromium must expose a DevTools debugging port');
   const result = await lighthouse('http://127.0.0.1:4174/', {
     port,
@@ -77,6 +77,6 @@ try {
   await writeFile('artifacts/lighthouse-summary.json', JSON.stringify(summary, null, 2));
   console.log(JSON.stringify(summary, null, 2));
 } finally {
-  if (browser) await browser.close();
+  if (browserServer) await browserServer.close();
   await new Promise(resolve => server.close(resolve));
 }
